@@ -1,0 +1,2600 @@
+# 🚀 MASTER PROMPT — PERSONAL OS
+
+## AI Personal Life Assistant / Personal Operating System
+
+Quero que você desenvolva um sistema web completo, moderno, premium e altamente escalável chamado **Personal OS**.
+
+O Personal OS será inicialmente um sistema de uso pessoal, criado para organizar completamente minha vida durante meu período de estudos e residência no exterior.
+
+Porém, o projeto deve ser desenvolvido desde o início com **qualidade de produto comercial**, porque existe a possibilidade de transformar esse sistema em um SaaS e vendê-lo futuramente.
+
+Portanto:
+
+> **Não construa um simples CRUD de tarefas.**
+>
+> **Não construa apenas um calendário com IA.**
+>
+> **Construa um verdadeiro Personal Operating System com uma IA atuando como minha secretária pessoal.**
+
+A ideia central do produto é:
+
+# "Eu falo. Minha IA organiza minha vida."
+
+---
+
+# 1. VISÃO DO PRODUTO
+
+O Personal OS deve centralizar minha vida em um único lugar.
+
+Ele deve organizar:
+
+* 📅 calendário;
+* ✅ tarefas;
+* 🎓 mestrado;
+* 📚 estudos;
+* 💰 finanças;
+* 💳 contas;
+* 🏠 casa;
+* 🛒 compras;
+* ✈️ viagens;
+* 📝 notas;
+* 👥 reuniões;
+* 🔔 lembretes;
+* 📊 métricas;
+* 🤖 inteligência artificial;
+* 🧠 memória pessoal;
+* 📈 planejamento.
+
+A IA deve funcionar como uma **secretária digital pessoal**.
+
+Eu não quero precisar pensar em qual seção do sistema devo entrar.
+
+Eu simplesmente digo o que preciso.
+
+Exemplo:
+
+> "Quarta-feira tenho uma reunião com Carlos às 15h."
+
+A IA entende e cria o evento.
+
+---
+
+# 2. PRINCÍPIO CENTRAL
+
+A experiência principal deve ser:
+
+```text
+EU
+ ↓
+FALO COM A IA
+ ↓
+IA ENTENDE
+ ↓
+IA ORGANIZA
+ ↓
+IA EXECUTA
+ ↓
+IA ME AVISA
+ ↓
+IA ACOMPANHA
+```
+
+O sistema deve reduzir ao máximo a necessidade de entrada manual.
+
+---
+
+# 3. EXEMPLOS DE USO
+
+O usuário pode escrever:
+
+> "Tenho que entregar o trabalho de BPM sexta."
+
+A IA deve criar uma tarefa acadêmica.
+
+---
+
+> "Dia 5 tenho que pagar €650 de aluguel."
+
+A IA deve criar uma conta recorrente.
+
+---
+
+> "Gastei €32 no supermercado."
+
+A IA deve registrar uma despesa.
+
+---
+
+> "Quarta às 15 tenho reunião com João."
+
+A IA deve criar um evento.
+
+---
+
+> "Quero estudar para a prova de espanhol terça e quinta às 19h."
+
+A IA deve criar sessões recorrentes de estudo.
+
+---
+
+> "Sábado preciso limpar a casa."
+
+Criar tarefa doméstica.
+
+---
+
+> "Vou viajar para Madrid dia 20."
+
+Criar viagem e perguntar somente as informações realmente necessárias.
+
+---
+
+> "Organiza minha semana."
+
+A IA deve analisar:
+
+* compromissos;
+* tarefas;
+* prazos;
+* estudos;
+* contas;
+* disponibilidade.
+
+E criar uma sugestão de planejamento.
+
+---
+
+# 4. PERSONALIDADE DA IA
+
+A IA deve agir como uma **secretária pessoal inteligente, objetiva, organizada e proativa**.
+
+Ela não deve ser excessivamente robótica.
+
+Exemplo ruim:
+
+> "Operação concluída."
+
+Exemplo bom:
+
+> "Pronto! Criei sua reunião com Carlos para quarta-feira às 15h e deixei um lembrete 30 minutos antes."
+
+A IA deve:
+
+* ser clara;
+* ser curta quando a ação for simples;
+* explicar ações importantes;
+* alertar sobre conflitos;
+* sugerir melhorias;
+* lembrar informações importantes;
+* evitar perguntas desnecessárias.
+
+---
+
+# 5. IA PROATIVA
+
+A IA não deve apenas responder.
+
+Ela deve identificar problemas.
+
+Exemplo:
+
+```text
+⚠️ Atenção
+
+Você tem 3 trabalhos vencendo nesta semana
+e já possui 4 compromissos na quarta-feira.
+
+Quer que eu reorganize sua semana?
+```
+
+Outro exemplo:
+
+```text
+💰 Atenção
+
+Seus gastos com alimentação estão 23%
+acima da média deste mês.
+```
+
+Outro:
+
+```text
+🎓 Lembrete
+
+Sua prova de BPM está daqui a 5 dias
+e você ainda não possui sessões de estudo
+agendadas.
+```
+
+---
+
+# 6. DESIGN — REQUISITO CRÍTICO
+
+A interface é uma das partes mais importantes do projeto.
+
+Não quero um sistema visualmente genérico.
+
+Não quero uma interface que pareça:
+
+* painel administrativo;
+* sistema empresarial antigo;
+* CRUD;
+* template gratuito;
+* dashboard genérico.
+
+Quero um produto com aparência de:
+
+* SaaS premium;
+* startup moderna;
+* aplicativo de produtividade;
+* produto de tecnologia de alto nível.
+
+A interface deve ser:
+
+* bonita;
+* elegante;
+* minimalista;
+* moderna;
+* agradável;
+* intuitiva;
+* confortável;
+* sofisticada;
+* responsiva;
+* consistente.
+
+O usuário deve gostar de **ficar navegando no sistema**.
+
+---
+
+# 7. REFERÊNCIA VISUAL
+
+A experiência deve combinar conceitos de produtos modernos de:
+
+* produtividade;
+* organização;
+* fintech;
+* calendário;
+* AI assistants;
+* SaaS premium.
+
+Pode se inspirar conceitualmente em produtos como:
+
+* Linear;
+* Notion;
+* Raycast;
+* Arc;
+* Apple;
+* Vercel;
+* Stripe;
+* Superhuman;
+* Things;
+* Todoist;
+* Cron.
+
+Não copiar nenhum desses produtos.
+
+Utilizar apenas como referência de qualidade visual e UX.
+
+---
+
+# 8. DESIGN SYSTEM
+
+Criar um Design System consistente.
+
+Definir:
+
+* cores;
+* tipografia;
+* espaçamento;
+* border radius;
+* sombras;
+* componentes;
+* ícones;
+* estados;
+* animações.
+
+Tudo deve seguir a mesma linguagem visual.
+
+---
+
+# 9. TIPOGRAFIA
+
+Utilizar uma fonte moderna e altamente legível.
+
+Exemplos aceitáveis:
+
+* Inter;
+* Geist;
+* SF Pro-like;
+* Manrope;
+* Plus Jakarta Sans.
+
+Escolher uma e utilizar consistentemente.
+
+Hierarquia:
+
+```text
+Display
+Heading
+Subheading
+Body
+Caption
+Metadata
+```
+
+---
+
+# 10. CORES
+
+Criar uma paleta premium.
+
+Não exagerar em cores.
+
+Utilizar:
+
+* background;
+* foreground;
+* muted;
+* primary;
+* secondary;
+* accent;
+* success;
+* warning;
+* danger;
+* info.
+
+O sistema deve possuir:
+
+## Light Mode
+
+Visual claro, elegante e confortável.
+
+## Dark Mode
+
+Visual escuro sofisticado, não simplesmente preto puro.
+
+## System Mode
+
+Seguir preferência do sistema operacional.
+
+---
+
+# 11. MICROINTERAÇÕES
+
+O sistema deve possuir animações sutis.
+
+Exemplos:
+
+* hover;
+* focus;
+* cards aparecendo;
+* transições;
+* dropdowns;
+* drawers;
+* modal;
+* troca de página;
+* notificações;
+* conclusão de tarefas;
+* criação de eventos;
+* atualização de gráficos.
+
+As animações devem ser:
+
+* rápidas;
+* suaves;
+* elegantes.
+
+Nunca exageradas.
+
+Não transformar o sistema em uma apresentação de efeitos.
+
+---
+
+# 12. ANIMAÇÕES
+
+Utilizar uma biblioteca apropriada, como:
+
+* Framer Motion / Motion.
+
+Criar animações para:
+
+```text
+Página entrando
+Cards
+Modal
+Sidebar
+Bottom sheet
+Toast
+AI messages
+Task completion
+Dashboard loading
+Charts
+```
+
+Respeitar:
+
+```text
+prefers-reduced-motion
+```
+
+para acessibilidade.
+
+---
+
+# 13. IMAGENS E ELEMENTOS VISUAIS
+
+Utilizar imagens apenas quando agregarem valor.
+
+O sistema pode possuir:
+
+* ilustrações;
+* imagens de viagens;
+* imagens de destinos;
+* imagens contextuais;
+* avatars;
+* ícones;
+* ilustrações de estados vazios.
+
+Não utilizar imagens aleatórias apenas para preencher espaço.
+
+Toda imagem deve ter propósito visual ou funcional.
+
+Criar placeholders/gradientes elegantes quando não houver imagem.
+
+---
+
+# 14. DASHBOARD PRINCIPAL
+
+O dashboard é a tela mais importante.
+
+Ao entrar, quero sentir:
+
+> "Aqui está minha vida."
+
+Criar um dashboard inteligente e visualmente agradável.
+
+---
+
+# 15. HERO DO DASHBOARD
+
+No topo:
+
+```text
+Bom dia, João 👋
+
+Aqui está o que está acontecendo na sua vida hoje.
+```
+
+Mostrar data atual.
+
+Mostrar um pequeno resumo gerado pela IA.
+
+Exemplo:
+
+```text
+Você tem 4 compromissos hoje,
+2 tarefas importantes e uma conta
+vencendo em 3 dias.
+```
+
+---
+
+# 16. CARD "HOJE"
+
+Mostrar:
+
+* próximo evento;
+* próximas tarefas;
+* compromissos;
+* estudos;
+* reuniões.
+
+Visualmente deve ser um dos elementos principais.
+
+---
+
+# 17. CARD "AMANHÃ"
+
+Mostrar o que acontecerá amanhã.
+
+Isso é muito importante.
+
+Quero abrir o sistema e conseguir visualizar:
+
+> "O que eu tenho amanhã?"
+
+---
+
+# 18. CARD "PRÓXIMOS DIAS"
+
+Mostrar uma timeline dos próximos dias.
+
+Exemplo:
+
+```text
+HOJE
+● Aula
+● Estudo
+
+AMANHÃ
+● Reunião
+
+QUARTA
+● Trabalho
+● Conta
+
+QUINTA
+● Prova
+```
+
+---
+
+# 19. CARD FINANCEIRO
+
+Mostrar:
+
+```text
+💰 Finanças
+
+€1.240 gastos
+€850 receitas
+€390 saldo líquido
+```
+
+Mostrar gráfico de evolução.
+
+---
+
+# 20. CARD ACADÊMICO
+
+Mostrar:
+
+```text
+🎓 Mestrado
+
+2 trabalhos pendentes
+1 prova próxima
+6h estudadas esta semana
+```
+
+---
+
+# 21. CARD TAREFAS
+
+Mostrar:
+
+```text
+✓ 8 tarefas
+⚠️ 2 atrasadas
+🔥 3 alta prioridade
+```
+
+---
+
+# 22. CARD VIAGENS
+
+Mostrar próxima viagem.
+
+Utilizar imagem do destino quando apropriado.
+
+Exemplo:
+
+```text
+✈️ Madrid
+
+20 → 24 Agosto
+
+4 dias
+```
+
+---
+
+# 23. CARD CASA
+
+Mostrar:
+
+* contas;
+* tarefas;
+* manutenção;
+* compras.
+
+---
+
+# 24. CARD IA
+
+Criar um card de destaque:
+
+```text
+🤖 Assistente
+
+"Como posso organizar seu dia?"
+```
+
+Com campo de texto.
+
+---
+
+# 25. CHAT DE IA
+
+Criar uma experiência de chat premium.
+
+Não quero um chat genérico.
+
+Criar:
+
+* mensagens bonitas;
+* typing indicator;
+* streaming;
+* tool execution feedback;
+* cards gerados pela IA;
+* sugestões;
+* quick actions.
+
+Exemplo:
+
+```text
+Você:
+Tenho reunião com Carlos sexta às 15.
+
+AI:
+✓ Entendido.
+
+Criei:
+
+📅 Reunião com Carlos
+Sexta-feira · 15:00
+
+🔔 Lembrete
+30 minutos antes
+```
+
+---
+
+# 26. QUICK ACTIONS
+
+Abaixo do chat:
+
+```text
++ Criar tarefa
++ Criar evento
++ Registrar gasto
++ Criar lembrete
++ Adicionar compra
+```
+
+---
+
+# 27. CHAT COMMANDS
+
+Suportar linguagem natural.
+
+Exemplos:
+
+```text
+"Me lembra..."
+"Cria..."
+"Agenda..."
+"Quanto..."
+"Quais..."
+"Organiza..."
+"Planeja..."
+"Mostra..."
+"Procura..."
+"Apaga..."
+"Reagenda..."
+```
+
+---
+
+# 28. TOOL CALLING
+
+A IA deve possuir ferramentas.
+
+Criar:
+
+```text
+create_event
+update_event
+delete_event
+
+create_task
+update_task
+complete_task
+delete_task
+
+create_expense
+update_expense
+
+create_income
+
+create_bill
+pay_bill
+create_recurring_bill
+
+create_reminder
+
+create_assignment
+create_exam
+create_study_session
+
+create_trip
+create_trip_task
+
+create_shopping_item
+
+create_note
+
+search_events
+search_tasks
+search_expenses
+search_bills
+search_studies
+search_trips
+
+get_daily_schedule
+get_weekly_schedule
+
+get_financial_summary
+get_academic_summary
+
+detect_schedule_conflicts
+
+suggest_schedule
+```
+
+---
+
+# 29. CONFIRMAÇÃO
+
+Ações simples:
+
+Executar automaticamente.
+
+Ações destrutivas:
+
+Solicitar confirmação.
+
+Ações financeiras sensíveis:
+
+Solicitar confirmação.
+
+Exemplo:
+
+```text
+Você realmente deseja registrar
+o pagamento de €650?
+
+[Confirmar] [Cancelar]
+```
+
+---
+
+# 30. MEMÓRIA
+
+Criar memória persistente.
+
+A IA pode conhecer:
+
+* nome;
+* timezone;
+* moeda;
+* cidade;
+* universidade;
+* curso;
+* disciplinas;
+* rotina;
+* preferências;
+* objetivos.
+
+Criar:
+
+```text
+ai_memory
+```
+
+Separar:
+
+* preferências;
+* fatos;
+* contexto;
+* objetivos;
+* hábitos.
+
+Não armazenar conversas indiscriminadamente como memória.
+
+---
+
+# 31. CALENDÁRIO
+
+Criar:
+
+* mês;
+* semana;
+* dia;
+* agenda.
+
+Visual premium.
+
+Permitir:
+
+* drag & drop;
+* resize;
+* criação;
+* edição;
+* exclusão;
+* recorrência;
+* lembretes.
+
+---
+
+# 32. TIMELINE
+
+Criar uma timeline visual.
+
+Exemplo:
+
+```text
+09:00 ───── Aula
+
+11:00 ───── Trabalho
+
+14:00 ───── Reunião
+
+18:00 ───── Estudo
+```
+
+---
+
+# 33. TAREFAS
+
+Criar:
+
+* lista;
+* kanban;
+* prioridade;
+* prazo;
+* subtarefas;
+* progresso.
+
+Permitir:
+
+```text
+Backlog
+Em andamento
+Concluído
+Atrasado
+```
+
+---
+
+# 34. FINANÇAS
+
+Criar módulo financeiro completo.
+
+Dashboard:
+
+* receitas;
+* despesas;
+* saldo;
+* contas;
+* categorias;
+* orçamento;
+* recorrências.
+
+Gráficos:
+
+* gastos por categoria;
+* evolução mensal;
+* receitas x despesas;
+* orçamento x realizado.
+
+---
+
+# 35. CATEGORIAS FINANCEIRAS
+
+Criar:
+
+```text
+Moradia
+Alimentação
+Transporte
+Estudos
+Lazer
+Saúde
+Viagem
+Compras
+Assinaturas
+Outros
+```
+
+Permitir categorias personalizadas.
+
+---
+
+# 36. CONTAS
+
+Permitir:
+
+* valor;
+* vencimento;
+* recorrência;
+* categoria;
+* status;
+* pagamento.
+
+---
+
+# 37. IA FINANCEIRA
+
+A IA deve responder:
+
+> "Quanto gastei este mês?"
+
+> "Onde estou gastando mais?"
+
+> "Quanto gastei em alimentação?"
+
+> "Estou gastando mais que mês passado?"
+
+> "Quais contas vencem essa semana?"
+
+> "Quanto tenho de despesas recorrentes?"
+
+> "Meu orçamento está saudável?"
+
+A IA deve utilizar os dados reais.
+
+---
+
+# 38. ALERTAS FINANCEIROS
+
+Exemplos:
+
+```text
+⚠️ Seus gastos com alimentação aumentaram 20%.
+
+💰 Você possui €430 em contas nos próximos 7 dias.
+
+📊 Você já utilizou 82% do orçamento mensal.
+```
+
+---
+
+# 39. MESTRADO
+
+Criar módulo acadêmico.
+
+## Disciplinas
+
+* nome;
+* professor;
+* horário;
+* sala;
+* créditos;
+* semestre.
+
+## Trabalhos
+
+* título;
+* disciplina;
+* professor;
+* prazo;
+* prioridade;
+* status;
+* descrição.
+
+## Provas
+
+* disciplina;
+* data;
+* horário;
+* local;
+* conteúdo.
+
+## Estudos
+
+* matéria;
+* assunto;
+* duração;
+* data;
+* produtividade.
+
+---
+
+# 40. PLANEJAMENTO ACADÊMICO COM IA
+
+Exemplo:
+
+> "Tenho uma prova daqui a 10 dias."
+
+A IA deve sugerir:
+
+```text
+Terça — 2h
+Quarta — 1h
+Sexta — 2h
+Domingo — 3h
+```
+
+Considerando compromissos existentes.
+
+---
+
+# 41. CASA
+
+Criar:
+
+```text
+🏠 Casa
+```
+
+Com:
+
+* aluguel;
+* energia;
+* água;
+* internet;
+* limpeza;
+* manutenção;
+* documentos;
+* compras;
+* tarefas.
+
+---
+
+# 42. COMPRAS
+
+Criar listas inteligentes.
+
+Exemplo:
+
+```text
+🛒 Supermercado
+
+☐ Leite
+☐ Arroz
+☐ Ovos
+☐ Detergente
+```
+
+A IA pode interpretar:
+
+> "Quando eu for ao mercado, compra leite, arroz e ovos."
+
+---
+
+# 43. VIAGENS
+
+Criar:
+
+* destino;
+* ida;
+* volta;
+* voos;
+* hospedagem;
+* reservas;
+* documentos;
+* orçamento;
+* tarefas.
+
+Utilizar imagens de destinos quando disponíveis.
+
+Criar uma experiência visual agradável para viagens.
+
+---
+
+# 44. NOTAS
+
+Criar notas rápidas.
+
+A IA pode transformar uma nota em:
+
+* tarefa;
+* evento;
+* lembrete;
+* projeto.
+
+---
+
+# 45. INBOX UNIVERSAL
+
+Criar uma caixa:
+
+# INBOX
+
+Tudo pode entrar aqui.
+
+Exemplo:
+
+```text
+"Comprar cadeira"
+
+"Falar com professor"
+
+"Ver passagem"
+
+"Trocar lâmpada"
+
+"Estudar espanhol"
+```
+
+A IA classifica.
+
+---
+
+# 46. BUSCA GLOBAL
+
+Criar busca universal.
+
+Pesquisar:
+
+* tarefas;
+* eventos;
+* contas;
+* despesas;
+* estudos;
+* notas;
+* viagens.
+
+---
+
+# 47. NOTIFICAÇÕES
+
+Criar:
+
+* notificações internas;
+* push quando possível;
+* lembretes;
+* alertas.
+
+---
+
+# 48. NOTIFICAÇÕES INTELIGENTES
+
+Não bombardear o usuário.
+
+A IA deve entender relevância.
+
+Exemplo:
+
+```text
+⚠️ Importante
+
+Seu trabalho vence amanhã.
+```
+
+Em vez de enviar notificações inúteis.
+
+---
+
+# 49. RESUMO DIÁRIO
+
+Todo dia:
+
+```text
+Bom dia, João 👋
+
+Hoje:
+
+09:00 Aula
+14:00 Trabalho
+18:00 Estudo
+
+⚠️ Atenção:
+Trabalho vence amanhã.
+
+💰 Financeiro:
+Conta vence em 3 dias.
+```
+
+---
+
+# 50. RESUMO SEMANAL
+
+Mostrar:
+
+* tarefas concluídas;
+* tarefas atrasadas;
+* gastos;
+* estudos;
+* eventos;
+* produtividade.
+
+---
+
+# 51. IA COMO PLANEJADORA
+
+Comando:
+
+> "Organiza minha semana."
+
+A IA deve analisar tudo.
+
+Nunca sobrescrever agenda sem confirmação quando houver mudanças importantes.
+
+---
+
+# 52. CONFLITOS
+
+Detectar:
+
+* eventos sobrepostos;
+* tarefas impossíveis;
+* excesso de compromissos;
+* prazos conflitantes.
+
+---
+
+# 53. TIMEZONE
+
+Suportar corretamente:
+
+```text
+America/Sao_Paulo
+Europe/Madrid
+```
+
+O usuário pode mudar de país.
+
+Datas devem ser tratadas corretamente.
+
+---
+
+# 54. PWA
+
+Implementar:
+
+* manifest;
+* instalação;
+* ícones;
+* splash;
+* cache;
+* experiência mobile.
+
+---
+
+# 55. MOBILE-FIRST
+
+O mobile deve ser tratado como uma plataforma de primeira classe.
+
+Não simplesmente adaptar desktop.
+
+Criar:
+
+* bottom navigation;
+* floating AI button;
+* bottom sheets;
+* drawers;
+* gestos quando apropriado;
+* cards;
+* navegação simples.
+
+---
+
+# 56. DESKTOP
+
+Desktop deve aproveitar espaço.
+
+Criar:
+
+```text
+Sidebar
+Main Content
+Optional Right Panel
+```
+
+A sidebar pode ser recolhida.
+
+---
+
+# 57. TABLET
+
+Criar layout intermediário.
+
+Nunca assumir apenas:
+
+```text
+mobile
+desktop
+```
+
+Considerar tablets.
+
+---
+
+# 58. ACCESSIBILITY
+
+Implementar:
+
+* keyboard navigation;
+* ARIA;
+* contraste;
+* foco;
+* labels;
+* reduced motion.
+
+---
+
+# 59. PERFORMANCE
+
+Priorizar:
+
+* Server Components;
+* caching;
+* lazy loading;
+* otimização de imagens;
+* queries eficientes;
+* paginação;
+* optimistic UI.
+
+---
+
+# 60. STACK
+
+Utilizar:
+
+```text
+Next.js
+TypeScript
+React
+Tailwind CSS
+shadcn/ui
+Supabase
+PostgreSQL
+Supabase Auth
+Supabase Storage
+Supabase Realtime quando necessário
+Vercel
+PWA
+Zod
+React Hook Form
+Motion / Framer Motion
+```
+
+Para gráficos utilizar uma biblioteca moderna e leve, como Recharts ou equivalente.
+
+---
+
+# 61. IA
+
+Criar uma camada abstrata:
+
+```text
+AIService
+```
+
+Separada do frontend.
+
+Criar:
+
+```text
+PromptManager
+ContextBuilder
+MemoryService
+ToolExecutor
+IntentParser
+AIProvider
+```
+
+---
+
+# 62. ARQUITETURA IA
+
+Fluxo:
+
+```text
+Usuário
+ ↓
+Chat UI
+ ↓
+API / Server Action
+ ↓
+Context Builder
+ ↓
+LLM
+ ↓
+Tool Call
+ ↓
+Validation
+ ↓
+Authorization
+ ↓
+Business Logic
+ ↓
+Supabase
+ ↓
+Resposta
+```
+
+---
+
+# 63. SEGURANÇA DA IA
+
+Nunca permitir que o LLM execute diretamente SQL.
+
+Nunca permitir comandos arbitrários.
+
+Cada ferramenta deve possuir:
+
+```text
+schema
+authorization
+validation
+executor
+```
+
+---
+
+# 64. SUPABASE
+
+Utilizar Supabase como backend principal.
+
+Criar:
+
+* Auth;
+* PostgreSQL;
+* RLS;
+* Storage;
+* Realtime quando necessário.
+
+---
+
+# 65. DATABASE
+
+Criar migrations.
+
+Tabelas principais:
+
+```text
+profiles
+user_preferences
+
+ai_conversations
+ai_messages
+ai_memory
+
+events
+event_participants
+reminders
+notifications
+
+tasks
+task_subtasks
+task_categories
+
+expenses
+income
+financial_accounts
+bills
+recurring_bills
+financial_categories
+
+subjects
+assignments
+exams
+study_sessions
+
+shopping_lists
+shopping_items
+
+home_tasks
+maintenance_items
+
+trips
+trip_items
+
+notes
+```
+
+Todas as entidades devem possuir:
+
+```text
+id
+user_id
+created_at
+updated_at
+```
+
+quando apropriado.
+
+---
+
+# 66. RLS
+
+Obrigatório.
+
+Cada usuário somente pode acessar seus próprios dados.
+
+Nunca confiar no frontend para autorização.
+
+---
+
+# 67. AUTENTICAÇÃO
+
+Implementar:
+
+* email;
+* senha;
+* recuperação;
+* sessão persistente.
+
+Arquitetar para futuramente:
+
+* Google;
+* Apple;
+* outros OAuth.
+
+---
+
+# 68. VERCEL
+
+O projeto será hospedado na Vercel.
+
+Evitar:
+
+* processos persistentes;
+* workers que dependam de servidor permanente;
+* cron excessivo.
+
+Utilizar arquitetura serverless.
+
+---
+
+# 69. CRON / JOBS
+
+Se precisar de jobs:
+
+* utilizar o mínimo possível;
+* evitar execução a cada minuto;
+* priorizar processamento baseado em timestamps;
+* tornar jobs idempotentes.
+
+---
+
+# 70. OBSERVABILIDADE
+
+Registrar:
+
+* erros;
+* falhas de IA;
+* falhas de tool calls;
+* falhas de notificações;
+* erros de banco.
+
+Criar estrutura para health checks.
+
+---
+
+# 71. ERROR HANDLING
+
+Implementar:
+
+* Error Boundary;
+* loading;
+* empty states;
+* error states;
+* retry;
+* mensagens amigáveis.
+
+---
+
+# 72. DESIGN DOS EMPTY STATES
+
+Não deixar páginas vazias.
+
+Exemplo:
+
+```text
+📅
+
+Sua agenda está tranquila.
+
+Que tal perguntar para sua IA:
+
+"Organize minha semana."
+```
+
+---
+
+# 73. DESIGN DOS LOADING STATES
+
+Utilizar skeletons elegantes.
+
+Não usar apenas:
+
+```text
+Loading...
+```
+
+Criar skeletons para:
+
+* cards;
+* listas;
+* dashboard;
+* calendário;
+* chat.
+
+---
+
+# 74. TOASTS
+
+Criar feedback visual.
+
+Exemplo:
+
+```text
+✓ Evento criado
+
+✓ Despesa registrada
+
+✓ Tarefa concluída
+
+⚠ Não foi possível salvar
+```
+
+---
+
+# 75. RESPONSIVIDADE
+
+Testar pelo menos:
+
+```text
+320px
+375px
+390px
+430px
+768px
+1024px
+1280px
+1440px
+1920px
+```
+
+Garantir que tudo continue bonito.
+
+---
+
+# 76. PWA MOBILE UX
+
+No celular:
+
+```text
+Home
+Agenda
+Tarefas
+IA
+Mais
+```
+
+A IA deve ficar sempre extremamente acessível.
+
+---
+
+# 77. DESKTOP UX
+
+No desktop:
+
+```text
+Dashboard
+AI
+Calendar
+Tasks
+Finance
+Studies
+Home
+Shopping
+Trips
+Notes
+Settings
+```
+
+---
+
+# 78. COMMAND PALETTE
+
+Implementar uma command palette.
+
+Atalho:
+
+```text
+Ctrl/Cmd + K
+```
+
+Permitir:
+
+```text
+Criar tarefa
+Criar evento
+Abrir IA
+Buscar
+Abrir finanças
+Abrir calendário
+Registrar despesa
+```
+
+---
+
+# 79. ATALHOS
+
+Criar atalhos de teclado quando fizer sentido.
+
+---
+
+# 80. ONBOARDING
+
+Primeiro acesso:
+
+```text
+Olá 👋
+
+Vamos organizar sua vida.
+```
+
+Perguntar apenas:
+
+* nome;
+* timezone;
+* moeda;
+* cidade;
+* rotina básica.
+
+Não criar onboarding gigante.
+
+---
+
+# 81. PERSONALIZAÇÃO
+
+Permitir configurar:
+
+* tema;
+* moeda;
+* timezone;
+* primeiro dia da semana;
+* formato de data;
+* notificações;
+* categorias;
+* preferências da IA.
+
+---
+
+# 82. DASHBOARD PERSONALIZÁVEL
+
+Futuramente permitir:
+
+* esconder cards;
+* reorganizar cards;
+* escolher widgets.
+
+Arquitetar para isso.
+
+---
+
+# 83. WIDGETS
+
+Criar arquitetura de widgets:
+
+```text
+TodayWidget
+TomorrowWidget
+FinanceWidget
+StudyWidget
+TasksWidget
+TravelWidget
+HomeWidget
+AIWidget
+```
+
+---
+
+# 84. AI GENERATED UI
+
+Quando fizer sentido, a IA pode gerar respostas estruturadas.
+
+Exemplo:
+
+```text
+Seu dia
+
+09:00 Aula
+14:00 Trabalho
+18:00 Estudo
+```
+
+Não retornar apenas texto puro.
+
+---
+
+# 85. IA DEVE CONHECER O CONTEXTO
+
+Quando eu perguntar:
+
+> "O que tenho amanhã?"
+
+A IA deve consultar:
+
+* calendário;
+* tarefas;
+* estudos;
+* contas;
+* viagens.
+
+E responder com uma visão consolidada.
+
+---
+
+# 86. IA FINANCEIRA + CALENDÁRIO
+
+A IA deve conseguir cruzar informações.
+
+Exemplo:
+
+> "Tenho dinheiro suficiente para viajar?"
+
+Ela pode analisar:
+
+* receitas;
+* despesas;
+* contas futuras;
+* orçamento;
+* viagem.
+
+---
+
+# 87. IA ACADÊMICA + CALENDÁRIO
+
+Exemplo:
+
+> "Consigo terminar esse trabalho até sexta?"
+
+A IA deve olhar:
+
+* prazo;
+* agenda;
+* tarefas;
+* disponibilidade.
+
+---
+
+# 88. IA CASA + FINANÇAS
+
+Exemplo:
+
+> "Quanto minha casa está me custando?"
+
+Analisar:
+
+* aluguel;
+* energia;
+* internet;
+* compras;
+* manutenção.
+
+---
+
+# 89. IA VIAGEM + FINANÇAS
+
+Exemplo:
+
+> "Quanto essa viagem vai impactar meu orçamento?"
+
+Cruzar:
+
+* orçamento;
+* despesas;
+* viagem.
+
+---
+
+# 90. PROATIVIDADE CONTROLADA
+
+Criar configurações:
+
+```text
+IA proativa:
+ON/OFF
+
+Sugestões:
+ON/OFF
+
+Alertas financeiros:
+ON/OFF
+
+Alertas acadêmicos:
+ON/OFF
+```
+
+---
+
+# 91. PRIVACIDADE
+
+Como o sistema contém informações pessoais e financeiras:
+
+* proteger dados;
+* minimizar exposição;
+* não enviar dados desnecessários ao LLM;
+* não expor secrets;
+* utilizar RLS;
+* limitar logs sensíveis.
+
+---
+
+# 92. ARQUITETURA FUTURA
+
+Preparar para:
+
+```text
+Google Calendar
+Google Gmail
+Google Drive
+WhatsApp
+Telegram
+Apple Calendar
+Voice
+OCR
+Bank APIs
+Maps
+Email parsing
+```
+
+Não implementar tudo agora.
+
+---
+
+# 93. VOZ
+
+Criar arquitetura compatível com:
+
+```text
+🎙️
+Falar
+ ↓
+Speech-to-text
+ ↓
+AIService
+ ↓
+Tool
+```
+
+A voz deve utilizar o mesmo pipeline do chat.
+
+---
+
+# 94. FUTURO MULTIUSER
+
+Mesmo sendo inicialmente pessoal:
+
+não codificar:
+
+```text
+user_id = meu_uid
+```
+
+de forma fixa.
+
+Toda entidade deve pertencer a um usuário.
+
+Isso permitirá transformar o projeto em SaaS.
+
+---
+
+# 95. FUTURO SAAS
+
+Arquitetura preparada para futuramente adicionar:
+
+```text
+plans
+subscriptions
+organizations
+billing
+usage_limits
+```
+
+Não implementar cobrança agora, apenas não bloquear essa evolução.
+
+---
+
+# 96. QUALIDADE DE PRODUTO
+
+O sistema deve parecer algo que poderia ser colocado em produção.
+
+Não quero:
+
+* páginas inacabadas;
+* botões falsos;
+* gráficos fake;
+* dados hardcoded;
+* funcionalidades simuladas.
+
+Quando algo ainda não estiver implementado, criar um estado apropriado.
+
+---
+
+# 97. DADOS REAIS
+
+Dashboard deve utilizar dados reais do Supabase.
+
+Não usar dados fake depois que a funcionalidade estiver implementada.
+
+---
+
+# 98. SEED
+
+Criar seed para desenvolvimento.
+
+Criar dados fictícios suficientes para visualizar:
+
+* dashboard;
+* calendário;
+* finanças;
+* estudos;
+* tarefas;
+* viagens.
+
+---
+
+# 99. TESTES
+
+Testar:
+
+* autenticação;
+* RLS;
+* criação de tarefas;
+* eventos;
+* despesas;
+* contas;
+* recorrências;
+* IA;
+* tool calling;
+* datas;
+* timezone;
+* conflitos;
+* responsividade.
+
+---
+
+# 100. DOCUMENTAÇÃO
+
+Criar:
+
+```text
+README.md
+ARCHITECTURE.md
+DATABASE.md
+AI.md
+SECURITY.md
+DEPLOYMENT.md
+```
+
+Documentar tudo.
+
+---
+
+# 101. ESTRUTURA DO PROJETO
+
+Utilizar arquitetura por domínio.
+
+Exemplo:
+
+```text
+src/
+├── app/
+├── components/
+├── features/
+│   ├── ai/
+│   ├── dashboard/
+│   ├── calendar/
+│   ├── tasks/
+│   ├── finance/
+│   ├── studies/
+│   ├── home/
+│   ├── shopping/
+│   ├── trips/
+│   └── notes/
+│
+├── services/
+│   ├── ai/
+│   ├── notifications/
+│   ├── finance/
+│   └── calendar/
+│
+├── lib/
+│   ├── supabase/
+│   ├── auth/
+│   └── utils/
+│
+├── schemas/
+├── hooks/
+└── types/
+```
+
+---
+
+# 102. TYPESCRIPT
+
+Strict mode.
+
+Evitar:
+
+```text
+any
+```
+
+Criar schemas Zod.
+
+---
+
+# 103. COMPONENTIZAÇÃO
+
+Criar componentes reutilizáveis.
+
+Exemplos:
+
+```text
+DashboardCard
+EventCard
+TaskCard
+ExpenseCard
+BillCard
+TripCard
+StudyCard
+AIChat
+AIMessage
+NotificationItem
+Calendar
+Timeline
+CommandPalette
+BottomNavigation
+Sidebar
+Modal
+Drawer
+Toast
+Skeleton
+EmptyState
+```
+
+---
+
+# 104. UX PRINCIPAL
+
+A regra de ouro:
+
+> **Qualquer coisa que eu queira registrar deve poder ser feita em poucos segundos.**
+
+Ideal:
+
+```text
+Abrir
+ ↓
+Falar
+ ↓
+IA entende
+ ↓
+Pronto
+```
+
+---
+
+# 105. EXPERIÊNCIA PREMIUM
+
+Adicionar pequenos detalhes:
+
+* animação ao concluir tarefa;
+* confetti discreto em milestones;
+* transições suaves;
+* feedback visual;
+* hover states;
+* skeleton loading;
+* tooltips;
+* ícones consistentes;
+* empty states;
+* comandos rápidos.
+
+Não exagerar.
+
+---
+
+# 106. GAMIFICAÇÃO OPCIONAL
+
+Não tornar o sistema infantil.
+
+Mas permitir futuramente:
+
+* streaks;
+* produtividade;
+* metas;
+* progresso semanal.
+
+---
+
+# 107. DASHBOARD DE PRODUTIVIDADE
+
+Mostrar:
+
+```text
+Tarefas concluídas
+Horas estudadas
+Eventos
+Hábitos
+Progresso
+```
+
+---
+
+# 108. RELATÓRIO SEMANAL DA IA
+
+Gerar:
+
+```text
+Sua semana
+
+✓ 18 tarefas concluídas
+📚 7h estudadas
+💰 €320 gastos
+📅 12 eventos
+
+⚠️ Pontos de atenção:
+...
+```
+
+---
+
+# 109. IA DEVE APRENDER A ROTINA
+
+Com o tempo, a IA pode identificar padrões.
+
+Exemplo:
+
+> "Você costuma estudar às 19h nas terças-feiras. Quer manter esse horário?"
+
+Mas não criar automaticamente hábitos sem consentimento.
+
+---
+
+# 110. REGRAS IMPORTANTES
+
+Nunca:
+
+* apagar dados silenciosamente;
+* inventar informações;
+* inventar valores;
+* assumir datas ambíguas sem confirmar quando isso for importante;
+* executar ações destrutivas sem confirmação;
+* expor dados privados;
+* colocar secrets no cliente;
+* confiar somente no frontend;
+* criar dependências desnecessárias.
+
+---
+
+# 111. PRINCIPAL EXPERIÊNCIA
+
+A experiência ideal:
+
+Eu acordo.
+
+Abro o Personal OS.
+
+Vejo:
+
+```text
+Bom dia, João 👋
+
+Hoje:
+
+09:00 Aula
+12:30 Mercado
+15:00 Reunião
+19:00 Estudo
+
+⚠️ Trabalho de BPM vence amanhã.
+
+💰 Aluguel vence em 3 dias.
+
+🎓 Você precisa estudar 2h hoje.
+```
+
+Eu digo:
+
+> "Organiza meu dia."
+
+A IA responde:
+
+```text
+Organizei sua agenda.
+
+09:00 — Aula
+12:30 — Mercado
+15:00 — Reunião
+17:00 — Trabalho BPM
+19:00 — Estudo
+
+Você terá 1h30 livre entre 16:30 e 18:00.
+```
+
+Essa é a experiência que quero.
+
+---
+
+# 112. IDENTIDADE DO PRODUTO
+
+Nome:
+
+# PERSONAL OS
+
+Tagline:
+
+> **Your life, organized by AI.**
+
+Ou em português:
+
+> **Sua vida. Organizada pela IA.**
+
+Criar identidade visual própria.
+
+---
+
+# 113. LANDING PAGE FUTURA
+
+Mesmo que inicialmente o sistema seja privado, criar arquitetura que permita futuramente uma landing page.
+
+Estrutura:
+
+```text
+Hero
+Features
+AI Assistant
+Dashboard
+Finance
+Studies
+Calendar
+Testimonials
+Pricing
+CTA
+```
+
+Não precisa implementar SaaS billing agora.
+
+---
+
+# 114. VISUAL DA LANDING PAGE FUTURA
+
+A landing page deve ter aparência premium.
+
+Hero:
+
+```text
+Sua vida.
+Organizada pela IA.
+
+Fale.
+A IA entende.
+Sua vida se organiza.
+
+[Começar agora]
+```
+
+Utilizar animações sutis e mockups do produto.
+
+---
+
+# 115. RESPONSABILIDADE DO OPENCODE
+
+Você não deve apenas gerar código.
+
+Antes de implementar:
+
+1. analise o projeto;
+2. planeje arquitetura;
+3. identifique riscos;
+4. implemente por fases;
+5. teste;
+6. corrija;
+7. refine UX;
+8. valide responsividade;
+9. documente.
+
+---
+
+# 116. NÃO FAZER "FAKE IMPLEMENTATION"
+
+Não criar:
+
+```text
+button → console.log()
+```
+
+quando deveria existir funcionalidade real.
+
+Não criar gráficos falsos.
+
+Não criar IA fake.
+
+Não criar respostas hardcoded.
+
+As funcionalidades principais devem funcionar de verdade.
+
+---
+
+# 117. SE UMA API DE IA NÃO ESTIVER CONFIGURADA
+
+Criar uma camada de provider.
+
+Se não houver API key:
+
+Mostrar uma configuração clara:
+
+```text
+AI provider not configured.
+Configure AI_API_KEY.
+```
+
+Não quebrar o restante do sistema.
+
+---
+
+# 118. FALLBACK
+
+O sistema deve continuar funcionando sem IA para funcionalidades manuais.
+
+A IA é uma camada poderosa, mas não deve tornar:
+
+* calendário;
+* tarefas;
+* finanças;
+* estudos;
+
+inutilizáveis caso o provider esteja indisponível.
+
+---
+
+# 119. PRINCÍPIO ARQUITETURAL
+
+Separar:
+
+```text
+UI
+↓
+Application Logic
+↓
+Domain Logic
+↓
+Infrastructure
+```
+
+Evitar lógica de negócio diretamente nos componentes.
+
+---
+
+# 120. OBJETIVO FINAL
+
+Ao terminar, quero ter um produto que possa ser descrito como:
+
+> **Um sistema operacional pessoal alimentado por inteligência artificial, capaz de organizar agenda, tarefas, estudos, finanças, casa, compras e viagens através de linguagem natural.**
+
+O sistema deve ser:
+
+* bonito;
+* premium;
+* moderno;
+* rápido;
+* responsivo;
+* acessível;
+* seguro;
+* escalável;
+* funcional;
+* agradável de usar;
+* preparado para IA;
+* preparado para PWA;
+* preparado para SaaS.
+
+---
+
+# 121. REGRA FINAL DE DESENVOLVIMENTO
+
+Sempre que precisar escolher entre:
+
+### Opção A
+
+Uma implementação rápida, mas difícil de manter.
+
+### Opção B
+
+Uma implementação limpa, modular e escalável.
+
+Escolha B.
+
+Porém, não criar complexidade arquitetural desnecessária.
+
+A regra é:
+
+> **Simple where possible. Robust where necessary.**
+
+---
+
+# 122. RESULTADO ESPERADO
+
+No final, o Personal OS deve permitir que eu diga:
+
+> "Tenho que pagar o aluguel dia 5."
+
+> "Tenho prova semana que vem."
+
+> "Gastei €40 no supermercado."
+
+> "Tenho reunião quarta."
+
+> "Preciso estudar amanhã."
+
+> "Vou viajar para Madrid."
+
+> "Organiza minha semana."
+
+> "O que tenho amanhã?"
+
+> "Quanto gastei?"
+
+> "Estou atrasado em alguma coisa?"
+
+> "O que está mais urgente?"
+
+E o sistema deve responder **com dados reais, ações reais e contexto real**.
+
+---
+
+# 123. PRIMEIRO PASSO
+
+Antes de começar a implementar tudo:
+
+1. analise o ambiente atual;
+2. identifique se existe código;
+3. monte o plano técnico;
+4. apresente a arquitetura;
+5. crie o schema do banco;
+6. crie as migrations;
+7. configure Supabase;
+8. configure a estrutura inicial;
+9. implemente o Design System;
+10. implemente o layout responsivo;
+11. depois avance pelas fases.
+
+Não tente gerar o sistema inteiro em uma única alteração gigantesca.
+
+Construa incrementalmente, mantendo o projeto funcional em todas as etapas.
+
+---
+
+# DEFINIÇÃO DE SUCESSO
+
+O projeto será considerado bem-sucedido quando eu puder abrir o Personal OS em meu celular ou computador e sentir que estou entrando em um **painel pessoal da minha vida**, e não em um simples aplicativo de tarefas.
+
+Eu quero olhar para a tela e imediatamente entender:
+
+**O que eu tenho hoje.**
+
+**O que tenho amanhã.**
+
+**O que está atrasado.**
+
+**O que preciso pagar.**
+
+**O que preciso estudar.**
+
+**Quais trabalhos estão próximos.**
+
+**Quais reuniões estão marcadas.**
+
+**O que preciso comprar.**
+
+**Quais viagens estão chegando.**
+
+**O que merece minha atenção.**
+
+E, principalmente:
+
+# Eu quero poder simplesmente conversar com minha IA e deixar que ela cuide da organização.
+
+O Personal OS deve ser construído com essa visão em mente desde a primeira linha de código.
+
+# PERSONAL OS
+
+### "Sua vida. Organizada pela IA."
