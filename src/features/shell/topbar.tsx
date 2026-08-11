@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import type { Route } from "next";
 
 import { useT } from "@/lib/i18n/client";
 import { mainNav } from "@/features/shell/nav";
@@ -9,15 +10,30 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { NotificationBell } from "@/features/shell/notification-bell";
 import { BrandMark } from "@/components/brand-logo";
-import { SearchIcon } from "lucide-react";
+import { SearchIcon, SettingsIcon, LogOutIcon } from "lucide-react";
+import { signOut } from "@/features/auth/actions";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import type { Profile } from "@/types/database";
 
 export function Topbar({
   onOpenCommand,
+  profile,
 }: {
   onOpenCommand: () => void;
+  profile: Profile | null;
 }) {
   const t = useT();
   const pathname = usePathname();
+  const router = useRouter();
 
   const current =
     mainNav.find(
@@ -60,6 +76,44 @@ export function Topbar({
         <div className="hidden lg:block">
           <ThemeToggle />
         </div>
+
+        <DropdownMenu>
+          <DropdownMenuTrigger
+            render={
+              <button className="flex items-center gap-2 rounded-lg p-1 transition-colors hover:bg-muted lg:hidden">
+                <Avatar className="size-8">
+                  {profile?.avatar_url ? (
+                    <AvatarImage src={profile.avatar_url} alt={profile.first_name || "Avatar"} />
+                  ) : null}
+                  <AvatarFallback className="bg-primary/10 text-xs font-semibold text-primary">
+                    {(profile?.first_name || "P").slice(0, 2).toUpperCase()}
+                  </AvatarFallback>
+                </Avatar>
+              </button>
+            }
+          />
+          <DropdownMenuContent align="end">
+            <DropdownMenuGroup>
+              <DropdownMenuLabel className="flex flex-col gap-0.5 py-1.5">
+                <span className="text-sm font-semibold text-foreground">
+                  {profile?.full_name || profile?.first_name || "Usuário"}
+                </span>
+                <span className="truncate font-normal">
+                  {profile?.city || profile?.university || "…"}
+                </span>
+              </DropdownMenuLabel>
+            </DropdownMenuGroup>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onClick={() => router.push("/settings" as Route)}>
+              <SettingsIcon />
+              {t.nav.settings}
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={() => signOut()} variant="destructive">
+              <LogOutIcon />
+              {t.settings.signOut}
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
     </header>
   );

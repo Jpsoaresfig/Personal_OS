@@ -15,10 +15,12 @@ import type { Profile } from "@/types/database";
 export function AppShell({
   profile,
   enabledModules,
+  isAdmin = false,
   children,
 }: {
   profile: Profile | null;
   enabledModules: string[];
+  isAdmin?: boolean;
   children: React.ReactNode;
 }) {
   const isMobile = useIsMobile();
@@ -43,10 +45,15 @@ export function AppShell({
 
   return (
     <div className="flex h-dvh w-full overflow-hidden">
-      <Sidebar collapsed={collapsed} profile={profile} enabledModules={enabledModules} />
+      <Sidebar
+        collapsed={collapsed}
+        profile={profile}
+        enabledModules={enabledModules}
+        isAdmin={isAdmin}
+      />
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <Topbar onOpenCommand={() => setOpen(true)} />
+        <Topbar onOpenCommand={() => setOpen(true)} profile={profile} />
 
         <main
           className={cn(

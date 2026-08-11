@@ -12,6 +12,8 @@ export const lifeTools = [
       destination: z.string().min(1),
       start_date: z.string().describe('Data de ida em ISO, ex: "2026-09-20"'),
       end_date: z.string().describe('Data de volta em ISO, ex: "2026-09-27"'),
+      departure_time: z.string().optional().describe('Hora de ida em HH:mm, ex: "14:30"'),
+      return_time: z.string().optional().describe('Hora de volta em HH:mm, ex: "18:45"'),
       budget: z.number().positive().optional(),
       notes: z.string().optional(),
     }),
@@ -26,11 +28,13 @@ export const lifeTools = [
             destination: args.destination as string,
             start_date: args.start_date as string,
             end_date: args.end_date as string,
+            departure_time: args.departure_time ?? null,
+            return_time: args.return_time ?? null,
             budget: args.budget ?? null,
             notes: args.notes ?? null,
             currency: ctx.currency,
           })
-          .select("id, destination, start_date, end_date")
+          .select("id, destination, start_date, end_date, departure_time, return_time")
           .single();
         if (error) return err(error.message);
         return ok(data, "Viagem criada.");

@@ -89,7 +89,7 @@ export function NotesView({
               <p className="min-w-0 flex-1 truncate text-sm font-semibold">
                 {note.title || "Sem título"}
               </p>
-              <div className="flex shrink-0 items-center gap-1 opacity-0 transition-opacity group-hover:opacity-100">
+              <div className="flex shrink-0 items-center gap-1 sm:opacity-0 sm:transition-opacity sm:group-hover:opacity-100">
                 <button
                   onClick={(e) => {
                     e.stopPropagation();
@@ -174,7 +174,7 @@ function NoteDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent>
+      <DialogContent className="max-h-[90dvh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>{note ? "Editar nota" : "Nova nota"}</DialogTitle>
         </DialogHeader>

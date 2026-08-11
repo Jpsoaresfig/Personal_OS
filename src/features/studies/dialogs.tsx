@@ -225,7 +225,7 @@ export function SubjectDialog({
               {slots.map((s, i) => (
                 <div
                   key={i}
-                  className="grid grid-cols-[auto_1fr_1fr_1fr_auto] items-center gap-2"
+                  className="grid grid-cols-[auto_1fr_1fr] items-center gap-2 sm:grid-cols-[auto_1fr_1fr_1fr_auto]"
                 >
                   <Select
                     value={String(s.weekday)}
@@ -256,6 +256,7 @@ export function SubjectDialog({
                     value={s.room ?? ""}
                     onChange={(e) => updateSlot(i, { room: e.target.value })}
                     placeholder="Sala"
+                    className="col-span-2 sm:col-span-1"
                   />
                   <Button
                     type="button"

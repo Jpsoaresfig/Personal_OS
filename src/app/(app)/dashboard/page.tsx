@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { Route } from "next";
 import Link from "next/link";
 
 import { getCurrentUser } from "@/lib/auth";
@@ -6,8 +7,8 @@ import { createClient } from "@/lib/supabase/server";
 import { getDictionary } from "@/lib/i18n/server";
 import { getLocale } from "@/lib/i18n/server";
 import { addDays, addMonths, startOfDay, startOfWeekMonday } from "@/lib/date";
-import { formatCurrency, formatTime, formatDate, formatNumber, plural } from "@/lib/format";
-import { PageHeader } from "@/features/shell/page-header";
+import { cn } from "@/lib/utils";
+import { formatCurrency, formatTime, formatDate, formatNumber, formatLongDate, plural } from "@/lib/format";
 import { Badge } from "@/components/ui/badge";
 import {
   Card,
@@ -202,54 +203,103 @@ export default async function DashboardPage() {
   const pendingTaskCount = tasksOverdue.length + tasksDueToday.length;
   const todayEvents = [...eventsToday];
 
-  return (
-    <div>
-      <PageHeader
-        title={
-          firstName
-            ? `${greeting}, ${firstName}`
-            : dict.brand.name
-        }
-        description={dict.dashboard.aiSummary}
-      >
-        <Link
-          href="/ai"
-          className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground hover:bg-primary/80"
-        >
-          <SparklesIcon className="size-4" />
-          {dict.dashboard.askAi}
-          <ArrowRightIcon className="size-4" />
-        </Link>
-      </PageHeader>
+  const heroDate = formatLongDate(now, locale);
+  const summaryParts: string[] = [];
+  if (pendingTaskCount > 0) {
+    summaryParts.push(
+      `${pendingTaskCount} ${plural(pendingTaskCount, "tarefa pendente", "tarefas pendentes", locale)}`
+    );
+  }
+  if (todayEvents.length > 0) {
+    summaryParts.push(
+      `${todayEvents.length} ${plural(todayEvents.length, "compromisso", "compromissos", locale)}`
+    );
+  }
+  const heroSummary =
+    summaryParts.length > 0
+      ? `${summaryParts.join(" · ")} ${dict.dashboard.todayLabel.toLowerCase()}`
+      : dict.dashboard.emptyAgenda;
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+  const tripDays = nextTrip
+    ? Math.max(
+        1,
+        Math.round(
+          (new Date(nextTrip.end_date + "T00:00:00").getTime() -
+            new Date(nextTrip.start_date + "T00:00:00").getTime()) /
+            (1000 * 60 * 60 * 24)
+        ) + 1
+      )
+    : 0;
+
+  const taskStatusLabel = (status: Task["status"]) =>
+    status === "backlog"
+      ? dict.tasks.statusBacklog
+      : status === "todo"
+        ? dict.tasks.statusTodo
+        : status === "in_progress"
+          ? dict.tasks.statusInProgress
+          : status === "done"
+            ? dict.tasks.statusDone
+            : status;
+
+  return (
+    <div className="space-y-4">
+      <section className="relative overflow-hidden rounded-2xl border bg-card">
+        <div aria-hidden className="pointer-events-none absolute inset-0">
+          <div className="brand-gradient absolute -right-20 -top-28 size-72 rounded-full opacity-15 blur-3xl" />
+          <div className="absolute -bottom-32 left-1/3 size-72 rounded-full bg-primary/10 blur-3xl" />
+        </div>
+        <div className="relative flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <div className="min-w-0">
+            <p className="flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+              <CalendarIcon className="size-3.5" />
+              {heroDate}
+            </p>
+            <h1 className="mt-2 font-heading text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
+              {greeting}
+              {firstName ? `, ${firstName}` : ""}
+            </h1>
+            <p className="mt-1.5 text-sm text-muted-foreground">{heroSummary}</p>
+          </div>
+          <Link
+            href="/ai"
+            className="inline-flex h-11 shrink-0 items-center justify-center gap-1.5 self-stretch rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground shadow-sm transition-transform hover:scale-[1.02] sm:h-9 sm:w-auto sm:self-auto"
+          >
+            <SparklesIcon className="size-4" />
+            {dict.dashboard.askAi}
+            <ArrowRightIcon className="size-4" />
+          </Link>
+        </div>
+      </section>
+
+      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         <StatCard
           icon={WalletIcon}
           label={`${dict.dashboard.netBalance} · ${dict.finance.monthLabel}`}
           value={formatCurrency(netBalance, currency, locale)}
-          tone={netBalance >= 0 ? "positive" : "negative"}
+          tone={netBalance >= 0 ? "emerald" : "rose"}
         />
         <StatCard
           icon={WalletIcon}
           label={dict.dashboard.moneySpent}
           value={formatCurrency(totalSpent, currency, locale)}
-          tone="neutral"
+          tone="rose"
         />
         <StatCard
           icon={ListTodoIcon}
           label={dict.dashboard.highPriorityTasks}
           value={String(pendingTaskCount)}
-          tone="neutral"
+          tone="sky"
         />
         <StatCard
           icon={GraduationCapIcon}
           label={dict.dashboard.hoursStudiedWeek}
           value={`${formatNumber(Math.round(studyMinutes / 60), locale)}h`}
-          tone="neutral"
+          tone="violet"
         />
       </div>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-4 lg:grid-cols-2">
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -267,7 +317,7 @@ export default async function DashboardPage() {
             {todayEvents.slice(0, 5).map((event) => (
               <div
                 key={event.id}
-                className="flex items-center gap-3 rounded-lg border bg-card px-3 py-2"
+                className="flex items-center gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-accent"
               >
                 <span
                   className="size-2.5 shrink-0 rounded-full"
@@ -282,7 +332,7 @@ export default async function DashboardPage() {
                   )}
                 </div>
                 {!event.all_day && (
-                  <span className="text-xs text-muted-foreground">
+                  <span className="shrink-0 rounded-md bg-muted px-2 py-1 text-[11px] font-medium tabular-nums text-muted-foreground">
                     {formatTime(new Date(event.start_at), locale)}
                   </span>
                 )}
@@ -310,7 +360,7 @@ export default async function DashboardPage() {
             {[...tasksOverdue, ...tasksDueToday].slice(0, 6).map((task) => (
               <div
                 key={task.id}
-                className="flex items-center gap-3 rounded-lg border bg-card px-3 py-2"
+                className="flex items-center gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-accent"
               >
                 <span
                   className="size-2.5 shrink-0 rounded-full"
@@ -324,8 +374,16 @@ export default async function DashboardPage() {
                     </p>
                   )}
                 </div>
-                <Badge variant={task.status === "in_progress" ? "default" : "secondary"}>
-                  {task.status}
+                <Badge
+                  variant={
+                    task.due_at && new Date(task.due_at).getTime() < now.getTime()
+                      ? "destructive"
+                      : task.status === "in_progress"
+                        ? "default"
+                        : "secondary"
+                  }
+                >
+                  {taskStatusLabel(task.status)}
                 </Badge>
               </div>
             ))}
@@ -338,10 +396,11 @@ export default async function DashboardPage() {
         </Card>
       </div>
 
-      <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        <DashboardCard
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ModuleTile
           icon={WalletIcon}
           title={dict.dashboard.financeCardTitle}
+          to="/finance"
         >
           <SummaryRow
             label={dict.dashboard.moneySpent}
@@ -356,18 +415,12 @@ export default async function DashboardPage() {
             value={formatCurrency(netBalance, currency, locale)}
             strong
           />
-          <Link
-            href="/finance"
-            className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
-          >
-            {dict.common.viewAll}
-            <ArrowRightIcon className="size-3.5" />
-          </Link>
-        </DashboardCard>
+        </ModuleTile>
 
-        <DashboardCard
+        <ModuleTile
           icon={GraduationCapIcon}
           title={dict.dashboard.academicCardTitle}
+          to="/studies"
         >
           <SummaryRow
             label={dict.dashboard.pendingAssignments}
@@ -383,77 +436,53 @@ export default async function DashboardPage() {
             label={dict.dashboard.hoursStudiedWeek}
             value={`${formatNumber(Math.round(studyMinutes / 60), locale)}h`}
           />
-          <Link
-            href="/studies"
-            className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
-          >
-            {dict.common.viewAll}
-            <ArrowRightIcon className="size-3.5" />
-          </Link>
-        </DashboardCard>
+        </ModuleTile>
 
-        <DashboardCard
+        <ModuleTile
           icon={PlaneIcon}
           title={dict.dashboard.tripsCardTitle}
+          to="/trips"
         >
           {nextTrip ? (
             <>
-              <p className="text-base font-semibold">{nextTrip.destination}</p>
+              <p className="truncate font-semibold text-foreground">
+                {nextTrip.destination}
+              </p>
               <SummaryRow
                 label={dict.dashboard.nextTrip}
-                value={`${formatDate(new Date(nextTrip.start_date + "T00:00:00"), locale)} – ${formatDate(new Date(nextTrip.end_date + "T00:00:00"), locale)}`}
+                value={`${formatDate(new Date(nextTrip.start_date + "T00:00:00"), locale)}${nextTrip.departure_time ? ` · ${nextTrip.departure_time.slice(0, 5)}` : ""} – ${formatDate(new Date(nextTrip.end_date + "T00:00:00"), locale)}${nextTrip.return_time ? ` · ${nextTrip.return_time.slice(0, 5)}` : ""}`}
               />
               <SummaryRow
                 label={dict.dashboard.totalDays}
-                value={String(
-                  Math.max(
-                    1,
-                    Math.round(
-                      (new Date(nextTrip.end_date + "T00:00:00").getTime() -
-                        new Date(nextTrip.start_date + "T00:00:00").getTime()) /
-                        (1000 * 60 * 60 * 24)
-                    ) + 1
-                  )
-                )}
+                value={String(tripDays)}
               />
             </>
           ) : (
-            <p className="text-sm text-muted-foreground">
+            <p className="truncate text-muted-foreground">
               {dict.dashboard.noUpcomingTrips}
             </p>
           )}
-          <Link
-            href="/trips"
-            className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
-          >
-            {dict.common.viewAll}
-            <ArrowRightIcon className="size-3.5" />
-          </Link>
-        </DashboardCard>
-      </div>
+        </ModuleTile>
 
-      <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        <DashboardCard icon={HomeIcon} title={dict.dashboard.homeCardTitle}>
+        <ModuleTile
+          icon={HomeIcon}
+          title={dict.dashboard.homeCardTitle}
+          to="/home"
+        >
           <SummaryRow
             label={dict.home.tasks}
             value={`${homeTasksPending} ${plural(homeTasksPending, "pendente", "pendentes", locale)}`}
           />
           <SummaryRow
             label={dict.dashboard.upcomingEvents}
-            value={`${eventsUpcoming.length} ${plural(eventsUpcoming.length, dict.calendar.newEvent, "eventos", locale)}`}
+            value={String(eventsUpcoming.length)}
           />
-          <Link
-            href="/home"
-            className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
-          >
-            {dict.common.viewAll}
-            <ArrowRightIcon className="size-3.5" />
-          </Link>
-        </DashboardCard>
+        </ModuleTile>
 
-        <DashboardCard
+        <ModuleTile
           icon={ListTodoIcon}
           title={dict.dashboard.tasksCardTitle}
+          to="/tasks"
         >
           <SummaryRow
             label={dict.dashboard.overdueTasks}
@@ -463,31 +492,28 @@ export default async function DashboardPage() {
             label={dict.dashboard.completedTasks}
             value={String(tasksDoneToday)}
           />
-          <Link
-            href="/tasks"
-            className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
-          >
-            {dict.common.viewAll}
-            <ArrowRightIcon className="size-3.5" />
-          </Link>
-        </DashboardCard>
+        </ModuleTile>
 
-        <DashboardCard icon={SparklesIcon} title={dict.dashboard.aiCardTitle}>
-          <p className="text-sm text-muted-foreground">
+        <ModuleTile
+          icon={SparklesIcon}
+          title={dict.dashboard.aiCardTitle}
+          to="/ai"
+        >
+          <p className="truncate text-muted-foreground">
             {dict.dashboard.aiCardPlaceholder}
           </p>
-          <Link
-            href="/ai"
-            className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
-          >
-            {dict.nav.ai}
-            <ArrowRightIcon className="size-3.5" />
-          </Link>
-        </DashboardCard>
+        </ModuleTile>
       </div>
     </div>
   );
 }
+
+const STAT_TONES = {
+  emerald: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+  rose: "bg-rose-500/10 text-rose-600 dark:text-rose-400",
+  sky: "bg-sky-500/10 text-sky-600 dark:text-sky-400",
+  violet: "bg-violet-500/10 text-violet-600 dark:text-violet-400",
+} as const;
 
 function StatCard({
   icon: Icon,
@@ -498,52 +524,57 @@ function StatCard({
   icon: React.ComponentType<{ className?: string }>;
   label: string;
   value: string;
-  tone: "positive" | "negative" | "neutral";
+  tone: keyof typeof STAT_TONES;
 }) {
   return (
-    <Card>
-      <CardContent className="flex items-center gap-3">
-        <span
-          className={
-            tone === "positive"
-              ? "flex size-10 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-500"
-              : tone === "negative"
-                ? "flex size-10 items-center justify-center rounded-lg bg-destructive/10 text-destructive"
-                : "flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary"
-          }
-        >
-          <Icon className="size-5" />
-        </span>
-        <div className="min-w-0">
-          <p className="truncate text-sm text-muted-foreground">{label}</p>
-          <p className="font-heading text-xl font-semibold tracking-tight">
-            {value}
-          </p>
-        </div>
-      </CardContent>
-    </Card>
+    <div className="flex items-center gap-3 rounded-2xl border bg-card p-4 transition-colors hover:bg-accent">
+      <span
+        className={cn(
+          "flex size-10 shrink-0 items-center justify-center rounded-xl",
+          STAT_TONES[tone]
+        )}
+      >
+        <Icon className="size-5" />
+      </span>
+      <div className="min-w-0">
+        <p className="truncate text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+          {label}
+        </p>
+        <p className="truncate font-heading text-lg font-semibold tracking-tight tabular-nums">
+          {value}
+        </p>
+      </div>
+    </div>
   );
 }
 
-function DashboardCard({
+function ModuleTile({
   icon: Icon,
   title,
+  to,
   children,
 }: {
   icon: React.ComponentType<{ className?: string }>;
   title: string;
+  to: Route;
   children: React.ReactNode;
 }) {
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <Icon className="size-4 text-primary" />
+    <Link
+      href={to}
+      className="group flex flex-col gap-2.5 rounded-2xl border bg-card p-4 transition-colors hover:border-primary/30 hover:bg-accent"
+    >
+      <div className="flex items-center gap-2.5">
+        <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+          <Icon className="size-4" />
+        </span>
+        <span className="min-w-0 flex-1 truncate text-sm font-semibold">
           {title}
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-2">{children}</CardContent>
-    </Card>
+        </span>
+        <ArrowRightIcon className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+      </div>
+      <div className="space-y-1.5 text-xs">{children}</div>
+    </Link>
   );
 }
 
@@ -557,14 +588,13 @@ function SummaryRow({
   strong?: boolean;
 }) {
   return (
-    <div className="flex items-center justify-between gap-3">
-      <span className="text-sm text-muted-foreground">{label}</span>
+    <div className="flex items-center justify-between gap-2">
+      <span className="truncate text-muted-foreground">{label}</span>
       <span
-        className={
-          strong
-            ? "font-heading text-sm font-semibold tracking-tight"
-            : "text-sm font-medium tabular-nums"
-        }
+        className={cn(
+          "shrink-0 tabular-nums",
+          strong ? "font-semibold text-foreground" : "font-medium text-muted-foreground"
+        )}
       >
         {value}
       </span>

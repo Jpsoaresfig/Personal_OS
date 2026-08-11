@@ -19,9 +19,10 @@ export default async function AppLayout({
   const supabase = await createClient();
   let profile: Profile | null = null;
   let preferences: UserPreferences | null = null;
+  let isAdmin = false;
 
   if (supabase) {
-    const [profileRes, prefsRes] = await Promise.all([
+    const [profileRes, prefsRes, adminRes] = await Promise.all([
       supabase
         .from("profiles")
         .select("*")
@@ -32,9 +33,15 @@ export default async function AppLayout({
         .select("enabled_modules")
         .eq("user_id", user.id)
         .maybeSingle(),
+      supabase
+        .from("admin_users")
+        .select("id")
+        .eq("id", user.id)
+        .maybeSingle(),
     ]);
     profile = (profileRes.data as Profile | null) ?? null;
     preferences = (prefsRes.data as UserPreferences | null) ?? null;
+    isAdmin = !!adminRes.data;
   }
 
   if (profile && !profile.first_name) {
@@ -42,7 +49,11 @@ export default async function AppLayout({
   }
 
   return (
-    <AppShell profile={profile} enabledModules={preferences?.enabled_modules ?? ["shopping", "trips", "studies"]}>
+    <AppShell
+      profile={profile}
+      enabledModules={preferences?.enabled_modules ?? ["shopping", "trips", "studies"]}
+      isAdmin={isAdmin}
+    >
       {children}
     </AppShell>
   );

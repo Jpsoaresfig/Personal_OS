@@ -89,6 +89,17 @@ export function Chat({
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
+  const resizeInput = useCallback(() => {
+    const el = inputRef.current;
+    if (!el) return;
+    el.style.height = "0px";
+    el.style.height = `${Math.min(el.scrollHeight, 176)}px`;
+  }, []);
+
+  useEffect(() => {
+    resizeInput();
+  }, [input, resizeInput]);
+
   const scrollToBottom = useCallback(() => {
     const el = scrollRef.current;
     if (el) {
@@ -429,7 +440,7 @@ export function Chat({
                 >
                   <span className="min-w-0 flex-1 truncate">{conv.title || "Nova conversa"}</span>
                   <Trash2Icon
-                    className="size-3.5 shrink-0 opacity-0 transition-opacity group-hover:opacity-60"
+                    className="size-4 shrink-0 p-0.5 text-muted-foreground/60 sm:size-3.5 sm:p-0 sm:opacity-0 sm:transition-opacity sm:group-hover:opacity-60"
                     onClick={(e) => handleDeleteConversation(e, conv.id)}
                   />
                 </button>
@@ -532,26 +543,29 @@ export function Chat({
         </ScrollArea>
 
         {/* Input */}
-        <div className="border-t bg-background/80 p-4 backdrop-blur-md">
+        <div className="border-t bg-background/80 p-3 backdrop-blur-md sm:p-4">
           <div className="mx-auto max-w-3xl">
-            <div className="flex items-end gap-2 rounded-2xl border bg-background p-2 shadow-sm focus-within:ring-2 focus-within:ring-ring">
+            <div className="flex items-end gap-2 rounded-2xl border bg-background p-1.5 shadow-sm focus-within:ring-2 focus-within:ring-ring sm:p-2">
               <Textarea
                 ref={inputRef}
                 value={input}
-                onChange={(e) => setInput(e.target.value)}
+                onChange={(e) => {
+                  setInput(e.target.value);
+                  resizeInput();
+                }}
                 onKeyDown={(e) => {
-                  if (e.key === "Enter" && !e.shiftKey) {
+                  if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
                     e.preventDefault();
                     send();
                   }
                 }}
                 placeholder={t.ai.placeholder}
                 rows={1}
-                className="max-h-40 min-h-10 resize-none border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0"
+                className="max-h-44 min-h-11 resize-none overflow-y-auto border-0 bg-transparent px-3 py-2.5 text-base leading-relaxed focus-visible:ring-0 focus-visible:ring-offset-0 [field-sizing:normal]"
               />
               <Button
                 size="icon"
-                className="h-10 w-10 shrink-0 rounded-xl"
+                className="size-11 shrink-0 rounded-xl"
                 onClick={() => send()}
                 disabled={streaming || !input.trim()}
                 aria-label={t.common.send}
@@ -563,7 +577,7 @@ export function Chat({
                 )}
               </Button>
             </div>
-            <p className="mt-2 text-center text-xs text-muted-foreground">
+            <p className="mt-2 hidden text-center text-xs text-muted-foreground sm:block">
               {t.ai.thinking} ✦ {t.settings.aiSuggestions}
             </p>
           </div>

@@ -37,7 +37,7 @@ export function ThemeToggle() {
         {options.map((option) => (
           <DropdownMenuItem
             key={option.value}
-            onSelect={() => setTheme(option.value)}
+            onClick={() => setTheme(option.value)}
           >
             <option.icon />
             {option.label}

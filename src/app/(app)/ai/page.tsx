@@ -37,7 +37,7 @@ export default async function AiPage() {
   }
 
   return (
-    <div className="h-[calc(100dvh-4rem)] lg:h-[calc(100dvh-4rem)]">
+    <div className="-mt-5 -mb-24 h-[calc(100dvh-12rem)] lg:-mt-6 lg:-mb-24 lg:h-[calc(100dvh-4rem)]">
       <Chat
         conversations={conversations}
         configured={configured}

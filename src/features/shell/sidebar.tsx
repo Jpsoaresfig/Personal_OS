@@ -13,23 +13,26 @@ import { signOut } from "@/features/auth/actions";
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { LogOutIcon, SettingsIcon } from "lucide-react";
+import { LogOutIcon, SettingsIcon, ShieldIcon } from "lucide-react";
 import type { Profile } from "@/types/database";
 
 export function Sidebar({
   collapsed,
   profile,
   enabledModules,
+  isAdmin = false,
 }: {
   collapsed: boolean;
   profile: Profile | null;
   enabledModules: string[];
+  isAdmin?: boolean;
 }) {
   const t = useT();
   const pathname = usePathname();
@@ -128,15 +131,23 @@ export function Sidebar({
               }
             />
             <DropdownMenuContent align="end" side="right" sideOffset={8}>
-              <DropdownMenuLabel>
-                {profile?.full_name || profile?.first_name || "Usuário"}
-              </DropdownMenuLabel>
+              <DropdownMenuGroup>
+                <DropdownMenuLabel>
+                  {profile?.full_name || profile?.first_name || "Usuário"}
+                </DropdownMenuLabel>
+              </DropdownMenuGroup>
               <DropdownMenuSeparator />
-              <DropdownMenuItem onSelect={() => router.push("/settings" as Route)}>
+              {isAdmin && (
+                <DropdownMenuItem onClick={() => router.push("/admin" as Route)}>
+                  <ShieldIcon />
+                  Admin
+                </DropdownMenuItem>
+              )}
+              <DropdownMenuItem onClick={() => router.push("/settings" as Route)}>
                 <SettingsIcon />
                 {t.nav.settings}
               </DropdownMenuItem>
-              <DropdownMenuItem onSelect={() => signOut()} variant="destructive">
+              <DropdownMenuItem onClick={() => signOut()} variant="destructive">
                 <LogOutIcon />
                 {t.settings.signOut}
               </DropdownMenuItem>

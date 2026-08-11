@@ -156,6 +156,20 @@ export function EventDialog({
 
   const pending = createRun.pending || updateRun.pending || deleteRun.pending;
 
+  const startDateTime = allDay
+    ? new Date(`${startDate}T00:00:00`)
+    : startDate && startTime
+      ? parseDateTime(startDate, startTime)
+      : null;
+  const endDateTime = endDate
+    ? allDay
+      ? new Date(`${endDate}T23:59:59`)
+      : endTime
+        ? parseDateTime(endDate, endTime)
+        : null
+    : null;
+  const datesInvalid = !!startDateTime && !!endDateTime && endDateTime.getTime() < startDateTime.getTime();
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-lg">
@@ -184,7 +198,7 @@ export function EventDialog({
             <Switch checked={allDay} onCheckedChange={setAllDay} />
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="space-y-2">
               <Label>{t.dashboard.todayLabel}</Label>
               <Input
@@ -205,7 +219,7 @@ export function EventDialog({
             )}
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="space-y-2">
               <Label>{t.common.endDate}</Label>
               <Input
@@ -226,6 +240,12 @@ export function EventDialog({
             )}
           </div>
 
+          {datesInvalid && (
+            <p className="text-xs font-medium text-destructive">
+              O fim do compromisso deve ser depois do início.
+            </p>
+          )}
+
           <div className="space-y-2">
             <Label>{t.common.description}</Label>
             <Textarea
@@ -244,7 +264,7 @@ export function EventDialog({
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="space-y-2">
               <Label>{t.common.category}</Label>
               <Select value={category} onValueChange={setCategory}>
@@ -317,7 +337,7 @@ export function EventDialog({
           >
             {t.common.cancel}
           </Button>
-          <Button type="button" onClick={submit} disabled={pending || !title.trim()}>
+          <Button type="button" onClick={submit} disabled={pending || !title.trim() || datesInvalid}>
             {pending && <Loader2Icon className="animate-spin" />}
             {event ? t.common.save : t.common.create}
           </Button>

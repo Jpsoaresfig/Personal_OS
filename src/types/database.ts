@@ -351,6 +351,8 @@ export type Trip = {
   image_url: string | null;
   start_date: string;
   end_date: string;
+  departure_time: string | null;
+  return_time: string | null;
   status: "planned" | "ongoing" | "completed" | "cancelled";
   budget: number | null;
   currency: string;
