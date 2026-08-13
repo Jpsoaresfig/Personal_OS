@@ -181,6 +181,7 @@ create table if not exists public.events (
   category text,
   color text,
   recurrence_rule text,
+  done boolean not null default false,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );

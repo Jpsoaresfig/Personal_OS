@@ -90,6 +90,26 @@ export async function updateEvent(
   return { ok: true };
 }
 
+export async function markEventDone(
+  id: string,
+  done: boolean
+): Promise<ActionResult> {
+  const auth = await requireAuth();
+  if (!auth) return { ok: false, error: "unauthorized" };
+  const { supabase, user } = auth;
+
+  const { error } = await supabase
+    .from("events")
+    .update({ done })
+    .eq("id", id)
+    .eq("user_id", user.id);
+
+  if (error) return { ok: false, error: error.message };
+
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
 export async function deleteEvent(id: string): Promise<ActionResult> {
   const auth = await requireAuth();
   if (!auth) return { ok: false, error: "unauthorized" };

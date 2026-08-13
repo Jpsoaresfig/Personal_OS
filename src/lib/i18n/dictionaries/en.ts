@@ -217,6 +217,9 @@ export const en = {
     noEvents: "No events on this day.",
     time: "Time",
     selectDate: "Select a date",
+    done: "Done",
+    markDone: "Mark as done",
+    markUndone: "Mark as not done",
   },
   tasks: {
     newTask: "New task",

@@ -80,6 +80,7 @@ export type Event = {
   category: string | null;
   color: string | null;
   recurrence_rule: string | null;
+  done: boolean;
   created_at: string;
   updated_at: string;
 };

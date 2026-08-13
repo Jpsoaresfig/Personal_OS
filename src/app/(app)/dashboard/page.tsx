@@ -84,9 +84,8 @@ export default async function DashboardPage() {
       studyRes,
       nextTripRes,
       homeRes,
-      prefsRes,
     ] = await Promise.all([
-      supabase.from("profiles").select("first_name").eq("id", user.id).maybeSingle(),
+      supabase.from("profiles").select("first_name, currency").eq("id", user.id).maybeSingle(),
       supabase
         .from("events")
         .select("*")
@@ -166,11 +165,6 @@ export default async function DashboardPage() {
         .select("id", { count: "exact", head: true })
         .eq("user_id", user.id)
         .eq("done", false),
-      supabase
-        .from("user_preferences")
-        .select("currency")
-        .eq("user_id", user.id)
-        .maybeSingle(),
     ]);
 
     firstName = profileRes.data?.first_name ?? "";
@@ -186,7 +180,7 @@ export default async function DashboardPage() {
     studyMinutes = (studyRes.data ?? []).reduce((s, r) => s + Number(r.duration_minutes), 0);
     nextTrip = (nextTripRes.data as Trip | null) ?? null;
     homeTasksPending = homeRes.count ?? 0;
-    currency = prefsRes.data?.currency ?? "EUR";
+    currency = profileRes.data?.currency ?? "EUR";
   }
 
   const hour = now.getHours();

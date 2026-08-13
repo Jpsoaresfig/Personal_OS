@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 import { useT } from "@/lib/i18n/client";
 import { cn } from "@/lib/utils";
@@ -20,9 +21,13 @@ import {
 } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 import { EventDialog } from "@/features/calendar/event-dialog";
+import { markEventDone } from "@/features/calendar/actions";
+import { useAction } from "@/hooks/use-action";
 import {
+  CheckCircle2Icon,
   ChevronLeftIcon,
   ChevronRightIcon,
+  CircleIcon,
   PlusIcon,
   PencilIcon,
 } from "lucide-react";
@@ -47,11 +52,16 @@ export function CalendarView({
   locale: SupportedLocale;
 }) {
   const t = useT();
+  const router = useRouter();
   const [editing, setEditing] = useState<Event | null>(null);
   const [createDay, setCreateDay] = useState<string | null>(
     initialNew ? selectedDay : null
   );
   const [dialogOpen, setDialogOpen] = useState(initialNew);
+
+  const toggleDoneRun = useAction(markEventDone, {
+    onSuccess: () => router.refresh(),
+  });
 
   const grid = getMonthGrid(month);
   const prevParam = monthKey(addMonths(month, -1));
@@ -192,14 +202,37 @@ export function CalendarView({
         {dayEvents.map((event) => (
           <div
             key={event.id}
-            className="flex items-center gap-3 rounded-lg border bg-card px-3 py-2"
+            className={cn(
+              "flex items-center gap-3 rounded-lg border bg-card px-3 py-2",
+              event.done && "opacity-60"
+            )}
           >
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              onClick={() => toggleDoneRun.run(event.id, !event.done)}
+              disabled={toggleDoneRun.pending}
+              className={cn(
+                "shrink-0",
+                event.done && "text-green-600 hover:text-green-600"
+              )}
+              aria-label={event.done ? t.calendar.markUndone : t.calendar.markDone}
+            >
+              {event.done ? <CheckCircle2Icon /> : <CircleIcon />}
+            </Button>
             <span
               className="size-2.5 shrink-0 rounded-full"
               style={{ backgroundColor: event.color ?? "#6366f1" }}
             />
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-medium">{event.title}</p>
+              <p
+                className={cn(
+                  "truncate text-sm font-medium",
+                  event.done && "line-through"
+                )}
+              >
+                {event.title}
+              </p>
               <p className="truncate text-xs text-muted-foreground">
                 {event.all_day
                   ? "Dia inteiro"

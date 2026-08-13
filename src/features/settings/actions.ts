@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentUser } from "@/lib/auth";
+import { getExchangeRate, round2 } from "@/lib/currency";
 import type { ActionResult } from "@/types/action";
 
 export async function completeOnboarding(data: {
@@ -22,7 +23,7 @@ export async function completeOnboarding(data: {
     .update({
       first_name: data.firstName.trim(),
       city: data.city?.trim() || null,
-      currency: data.currency,
+      currency: data.currency.trim().toUpperCase(),
       timezone: data.timezone,
     })
     .eq("id", user.id);
@@ -53,6 +54,28 @@ export async function updateProfile(data: {
   const user = await getCurrentUser();
   if (!supabase || !user) return { ok: false, error: "unauthorized" };
 
+  const nextCurrency = data.currency.trim().toUpperCase();
+
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("currency")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  const currentCurrency = profile?.currency ?? "EUR";
+
+  if (currentCurrency !== nextCurrency) {
+    const rate = await getExchangeRate(currentCurrency, nextCurrency);
+    if (rate === null) {
+      return {
+        ok: false,
+        error:
+          "Não foi possível obter a taxa de câmbio atual. Sua moeda não foi alterada, tente novamente em instantes.",
+      };
+    }
+    await convertUserFinances(supabase, user.id, currentCurrency, nextCurrency, rate);
+  }
+
   const { error } = await supabase
     .from("profiles")
     .update({
@@ -61,7 +84,7 @@ export async function updateProfile(data: {
       city: data.city?.trim() || null,
       university: data.university?.trim() || null,
       course: data.course?.trim() || null,
-      currency: data.currency,
+      currency: nextCurrency,
       timezone: data.timezone,
     })
     .eq("id", user.id);
@@ -70,6 +93,74 @@ export async function updateProfile(data: {
 
   revalidatePath("/", "layout");
   return { ok: true };
+}
+
+async function convertUserFinances(
+  supabase: NonNullable<Awaited<ReturnType<typeof createClient>>>,
+  userId: string,
+  from: string,
+  to: string,
+  rate: number
+) {
+  const accounts = await supabase
+    .from("financial_accounts")
+    .select("id, balance")
+    .eq("user_id", userId)
+    .eq("currency", from);
+  for (const account of accounts.data ?? []) {
+    await supabase
+      .from("financial_accounts")
+      .update({ balance: round2(Number(account.balance) * rate), currency: to })
+      .eq("id", account.id);
+  }
+
+  const expenses = await supabase
+    .from("expenses")
+    .select("id, amount")
+    .eq("user_id", userId)
+    .eq("currency", from);
+  for (const expense of expenses.data ?? []) {
+    await supabase
+      .from("expenses")
+      .update({ amount: round2(Number(expense.amount) * rate), currency: to })
+      .eq("id", expense.id);
+  }
+
+  const income = await supabase
+    .from("income")
+    .select("id, amount")
+    .eq("user_id", userId)
+    .eq("currency", from);
+  for (const entry of income.data ?? []) {
+    await supabase
+      .from("income")
+      .update({ amount: round2(Number(entry.amount) * rate), currency: to })
+      .eq("id", entry.id);
+  }
+
+  const recurringBills = await supabase
+    .from("recurring_bills")
+    .select("id, amount")
+    .eq("user_id", userId)
+    .eq("currency", from);
+  for (const bill of recurringBills.data ?? []) {
+    await supabase
+      .from("recurring_bills")
+      .update({ amount: round2(Number(bill.amount) * rate), currency: to })
+      .eq("id", bill.id);
+  }
+
+  const bills = await supabase
+    .from("bills")
+    .select("id, amount")
+    .eq("user_id", userId)
+    .eq("currency", from);
+  for (const bill of bills.data ?? []) {
+    await supabase
+      .from("bills")
+      .update({ amount: round2(Number(bill.amount) * rate), currency: to })
+      .eq("id", bill.id);
+  }
 }
 
 export async function updatePreferences(data: {

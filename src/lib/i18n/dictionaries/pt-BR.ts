@@ -215,6 +215,9 @@ export const pt = {
     noEvents: "Nenhum evento neste dia.",
     time: "Hora",
     selectDate: "Selecione uma data",
+    done: "Realizado",
+    markDone: "Marcar como realizado",
+    markUndone: "Marcar como não realizado",
   },
   tasks: {
     newTask: "Nova tarefa",

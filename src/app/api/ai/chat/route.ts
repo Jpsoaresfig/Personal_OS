@@ -98,9 +98,9 @@ export async function POST(request: Request) {
   );
 
   const { data: prefs } = await supabase
-    .from("user_preferences")
+    .from("profiles")
     .select("timezone, currency")
-    .eq("user_id", user.id)
+    .eq("id", user.id)
     .maybeSingle();
   const timezone = prefs?.timezone ?? "Europe/Madrid";
   const currency = prefs?.currency ?? "EUR";

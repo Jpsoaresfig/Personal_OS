@@ -23,6 +23,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Loader2Icon } from "lucide-react";
+import { CURRENCIES } from "@/lib/currency";
 import type { Profile, UserPreferences } from "@/types/database";
 
 const TIMEZONES = [
@@ -34,8 +35,6 @@ const TIMEZONES = [
   "Europe/Paris",
   "Europe/Berlin",
 ];
-
-const CURRENCIES = ["EUR", "BRL", "USD", "GBP", "CHF"];
 
 export function SettingsView({
   profile,
@@ -142,6 +141,10 @@ export function SettingsView({
                     ))}
                   </SelectContent>
                 </Select>
+                <p className="text-xs text-muted-foreground">
+                  Ao salvar, seus saldos e valores serão convertidos automaticamente
+                  para a nova moeda usando a taxa de câmbio atual.
+                </p>
               </div>
               <div className="space-y-2">
                 <Label>Fuso</Label>

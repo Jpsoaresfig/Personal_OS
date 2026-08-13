@@ -5,6 +5,18 @@ import { revalidatePath } from "next/cache";
 import { requireAuth } from "@/lib/server-guard";
 import type { ActionResult } from "@/types/action";
 
+async function getProfileCurrency(
+  supabase: NonNullable<Awaited<ReturnType<typeof requireAuth>>>["supabase"],
+  userId: string
+): Promise<string> {
+  const { data } = await supabase
+    .from("profiles")
+    .select("currency")
+    .eq("id", userId)
+    .maybeSingle();
+  return data?.currency ?? "EUR";
+}
+
 export type ExpenseInput = {
   amount: number;
   category_id?: string | null;
@@ -31,9 +43,12 @@ export async function createExpense(input: ExpenseInput): Promise<ActionResult> 
     return { ok: false, error: "invalid amount" };
   }
 
+  const currency = await getProfileCurrency(supabase, user.id);
+
   const { error } = await supabase.from("expenses").insert({
     user_id: user.id,
     amount: input.amount,
+    currency,
     category_id: input.category_id || null,
     description: input.description?.trim() || null,
     expense_date: input.expense_date,
@@ -56,9 +71,12 @@ export async function createIncome(input: IncomeInput): Promise<ActionResult> {
     return { ok: false, error: "invalid amount" };
   }
 
+  const currency = await getProfileCurrency(supabase, user.id);
+
   const { error } = await supabase.from("income").insert({
     user_id: user.id,
     amount: input.amount,
+    currency,
     category_id: input.category_id || null,
     description: input.description?.trim() || null,
     income_date: input.income_date,
@@ -140,10 +158,13 @@ export async function createRecurringBill(input: {
     return { ok: false, error: "invalid amount" };
   }
 
+  const currency = await getProfileCurrency(supabase, user.id);
+
   const { error } = await supabase.from("recurring_bills").insert({
     user_id: user.id,
     name,
     amount: input.amount,
+    currency,
     frequency: input.frequency,
     day_of_month: input.day_of_month || null,
     category_id: input.category_id || null,

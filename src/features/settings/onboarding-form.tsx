@@ -8,6 +8,7 @@ import { z } from "zod";
 
 import { useT } from "@/lib/i18n/client";
 import { cn } from "@/lib/utils";
+import { CURRENCIES } from "@/lib/currency";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -30,8 +31,6 @@ const TIMEZONES = [
   "Europe/Paris",
   "Europe/Berlin",
 ];
-
-const CURRENCIES = ["EUR", "BRL", "USD", "GBP", "CHF"];
 
 const schema = z.object({
   firstName: z.string().min(1),

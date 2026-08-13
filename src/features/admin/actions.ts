@@ -62,7 +62,7 @@ export async function getAdminOverview(): Promise<
   ] = await Promise.all([
     admin.auth.admin.listUsers(),
     admin.from("profiles").select("*"),
-    admin.from("user_preferences").select("user_id, enabled_modules, currency"),
+    admin.from("user_preferences").select("user_id, enabled_modules"),
     admin
       .from("expenses")
       .select("*")
@@ -97,7 +97,6 @@ export async function getAdminOverview(): Promise<
     ((prefsRes.data ?? []) as Array<{
       user_id: string;
       enabled_modules: string[] | null;
-      currency: string | null;
     }>).map((p) => [p.user_id, p])
   );
 
@@ -131,7 +130,7 @@ export async function getAdminOverview(): Promise<
       fullName: profile?.full_name ?? "",
       firstName: profile?.first_name ?? "",
       city: profile?.city ?? null,
-      currency: profile?.currency ?? prefs?.currency ?? "EUR",
+      currency: profile?.currency ?? "EUR",
       createdAt: u.created_at,
       lastSignInAt: u.last_sign_in_at ?? null,
       enabledModules: prefs?.enabled_modules ?? [],
