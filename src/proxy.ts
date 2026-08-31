@@ -31,24 +31,38 @@ export async function proxy(request: NextRequest) {
     },
   });
 
+  const isPublicPath = PUBLIC_PATHS.some((p) => pathname.startsWith(p));
+
+  // Public pages (e.g. /login) don't need a session refresh here. Running
+  // getUser() with a stale refresh token would trigger a failed refresh
+  // (refresh_token_not_found) and spam errors even on the login page. The
+  // page itself is responsible for bouncing already-authenticated users.
+  if (isPublicPath) {
+    return supabaseResponse;
+  }
+
   const {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const isPublicPath = PUBLIC_PATHS.some((p) => pathname.startsWith(p));
-
-  if (!user && !isPublicPath) {
+  if (!user) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
     url.searchParams.set("next", pathname);
-    return NextResponse.redirect(url);
-  }
 
-  if (user && isPublicPath && pathname !== "/reset-password") {
-    const url = request.nextUrl.clone();
-    url.pathname = "/dashboard";
-    url.search = "";
-    return NextResponse.redirect(url);
+    const redirectResponse = NextResponse.redirect(url);
+
+    // A dead refresh token (e.g. a stale or already-rotated session cookie)
+    // produces refresh_token_not_found on every getUser() attempt. Clear the
+    // Supabase auth cookies in the redirect so the login page starts clean
+    // instead of retrying the invalid token and flooding the logs with errors.
+    for (const { name } of request.cookies.getAll()) {
+      if (name.includes("-auth-token")) {
+        redirectResponse.cookies.set(name, "", { maxAge: -1 });
+      }
+    }
+
+    return redirectResponse;
   }
 
   return supabaseResponse;

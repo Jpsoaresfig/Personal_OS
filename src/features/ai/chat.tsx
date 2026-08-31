@@ -19,18 +19,20 @@ import {
 } from "@/features/ai/api";
 import type { StreamEvent, ToolExecutionResult } from "@/services/ai/types";
 import type { AiConversation } from "@/types/database";
+import { Separator } from "@/components/ui/separator";
+import { Sheet, SheetContent } from "@/components/ui/sheet";
 import {
   SparklesIcon,
   SendIcon,
   Loader2Icon,
   CheckCircle2Icon,
   XCircleIcon,
-  CalendarDaysIcon,
+  PanelLeftIcon,
   PlusIcon,
   Trash2Icon,
-  Wand2Icon,
   AlertTriangleIcon,
   BotIcon,
+  MessageSquareTextIcon,
 } from "lucide-react";
 
 type ToolItem = {
@@ -54,16 +56,34 @@ type LocalMessage = {
   pending?: PendingConfirm;
 };
 
-const QUICK_ACTIONS = [
-  "organizeWeek",
-  "whatTomorrow",
-  "whatsUrgent",
-  "task",
-  "expense",
-  "reminder",
-  "shopping",
-  "howMuchSpent",
-] as const;
+type ConversationGroup = { label: string; items: AiConversation[] };
+
+function groupConversations(conversations: AiConversation[]): ConversationGroup[] {
+  const now = new Date();
+  const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  const day = 864e5;
+
+  const groups: ConversationGroup[] = [
+    { label: "Hoje", items: [] },
+    { label: "Últimos 7 dias", items: [] },
+    { label: "Últimos 30 dias", items: [] },
+    { label: "Anteriores", items: [] },
+  ];
+
+  for (const conv of conversations) {
+    const ts = conv.updated_at
+      ? new Date(conv.updated_at).getTime()
+      : conv.created_at
+        ? new Date(conv.created_at).getTime()
+        : now.getTime();
+    if (ts >= startOfToday) groups[0].items.push(conv);
+    else if (ts >= startOfToday - 7 * day) groups[1].items.push(conv);
+    else if (ts >= startOfToday - 30 * day) groups[2].items.push(conv);
+    else groups[3].items.push(conv);
+  }
+
+  return groups.filter((g) => g.items.length > 0);
+}
 
 export function Chat({
   conversations: initialConversations,
@@ -362,27 +382,6 @@ export function Chat({
     [activeId, newChat]
   );
 
-  const quickActionText = (key: (typeof QUICK_ACTIONS)[number]) => {
-    switch (key) {
-      case "organizeWeek":
-        return "Organize minha semana";
-      case "whatTomorrow":
-        return "O que tenho amanhã?";
-      case "whatsUrgent":
-        return "O que está mais urgente?";
-      case "task":
-        return "Quero criar uma tarefa";
-      case "expense":
-        return "Quero registrar um gasto";
-      case "reminder":
-        return "Me lembre de algo";
-      case "shopping":
-        return "Adicionar item na lista de compras";
-      case "howMuchSpent":
-        return "Quanto gastei este mês?";
-    }
-  };
-
   const previewSummary = (preview: unknown) => {
     try {
       return JSON.stringify(preview, null, 2).slice(0, 300);
@@ -390,6 +389,10 @@ export function Chat({
       return "";
     }
   };
+
+  const activeTitle = activeId
+    ? conversations.find((c) => c.id === activeId)?.title || t.ai.title
+    : t.ai.title;
 
   if (!configured) {
     return (
@@ -405,112 +408,81 @@ export function Chat({
   }
 
   return (
-    <div className="flex h-full flex-col md:flex-row">
-      {/* Sidebar */}
-      <aside
-        className={cn(
-          "w-full shrink-0 border-b bg-background md:h-full md:w-72 md:border-b-0 md:border-r",
-          sidebarOpen ? "block" : "hidden md:block"
-        )}
-      >
-        <div className="flex h-full flex-col">
-          <div className="p-3">
-            <Button
-              onClick={newChat}
-              className="w-full"
-              variant="default"
-              size="sm"
-            >
-              <PlusIcon className="size-4" />
-              {t.ai.newChat}
-            </Button>
-          </div>
-          <ScrollArea className="flex-1">
-            <div className="space-y-1 px-2 pb-4">
-              {conversations.map((conv) => (
-                <button
-                  key={conv.id}
-                  onClick={() => loadConversation(conv.id)}
-                  className={cn(
-                    "group flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm",
-                    activeId === conv.id
-                      ? "bg-primary/10 font-medium text-primary"
-                      : "text-muted-foreground hover:bg-muted"
-                  )}
-                >
-                  <span className="min-w-0 flex-1 truncate">{conv.title || "Nova conversa"}</span>
-                  <Trash2Icon
-                    className="size-4 shrink-0 p-0.5 text-muted-foreground/60 sm:size-3.5 sm:p-0 sm:opacity-0 sm:transition-opacity sm:group-hover:opacity-60"
-                    onClick={(e) => handleDeleteConversation(e, conv.id)}
-                  />
-                </button>
-              ))}
-              {conversations.length === 0 && (
-                <p className="px-3 py-6 text-center text-xs text-muted-foreground">
-                  Suas conversas aparecerão aqui.
-                </p>
-              )}
-            </div>
-          </ScrollArea>
-        </div>
+    <div className="flex h-full flex-col overflow-hidden lg:flex-row">
+      {/* Conversation sidebar (desktop) */}
+      <aside className="hidden w-72 shrink-0 flex-col border-r bg-muted/30 lg:flex">
+        <ConversationSidebar
+          conversations={conversations}
+          activeId={activeId}
+          onNewChat={newChat}
+          onSelect={loadConversation}
+          onDelete={handleDeleteConversation}
+        />
       </aside>
 
+      {/* Conversation sidebar (mobile drawer) */}
+      <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
+        <SheetContent side="left" className="w-72 p-0">
+          <ConversationSidebar
+            conversations={conversations}
+            activeId={activeId}
+            onNewChat={newChat}
+            onSelect={loadConversation}
+            onDelete={handleDeleteConversation}
+          />
+        </SheetContent>
+      </Sheet>
+
       {/* Main chat */}
-      <div className="flex min-h-0 flex-1 flex-col">
+      <div className="flex min-h-0 flex-1 flex-col pb-16 lg:pb-0">
         {/* Header */}
-        <header className="flex items-center gap-3 border-b px-4 py-3">
+        <header className="flex shrink-0 items-center gap-3 border-b bg-background/80 px-4 py-2.5 backdrop-blur-md">
           <Button
             variant="ghost"
-            size="sm"
-            className="md:hidden"
-            onClick={() => setSidebarOpen((v) => !v)}
+            size="icon"
+            className="lg:hidden"
+            onClick={() => setSidebarOpen(true)}
+            aria-label="Abrir conversas"
           >
-            <CalendarDaysIcon className="size-4" />
+            <PanelLeftIcon className="size-5" />
           </Button>
-          <div className="flex items-center gap-2">
-            <BrandMark size={28} />
-            <div>
-              <h1 className="text-sm font-semibold">{t.ai.title}</h1>
-              <p className="text-xs text-muted-foreground">
-                {userName ? `${t.dashboard.aiCardTitle} • ${userName}` : t.dashboard.aiCardTitle}
+          <div className="flex min-w-0 items-center gap-2.5">
+            <BrandMark size={30} />
+            <div className="min-w-0">
+              <h1 className="truncate text-sm font-semibold">
+                {activeTitle || t.ai.title}
+              </h1>
+              <p className="truncate text-xs text-muted-foreground">
+                {userName
+                  ? `${t.dashboard.aiCardTitle} • ${userName}`
+                  : t.dashboard.aiCardTitle}
               </p>
             </div>
           </div>
-          <div className="ml-auto">
-            <Badge variant="outline" className="gap-1">
-              <SparklesIcon className="size-3" />
-              Personal OS
-            </Badge>
-          </div>
+          <Button
+            variant="outline"
+            size="sm"
+            className="ml-auto shrink-0"
+            onClick={newChat}
+          >
+            <PlusIcon className="size-4" />
+            <span className="hidden sm:inline">{t.ai.newChat}</span>
+          </Button>
         </header>
 
         {/* Messages */}
         <ScrollArea className="flex-1" viewportRef={scrollRef}>
           <div className="mx-auto flex w-full max-w-3xl flex-col gap-4 px-4 py-6">
             {messages.length === 0 && !loadingHistory && (
-              <div className="flex flex-col items-center gap-6 py-12 text-center">
-                <BrandMark size={48} />
-                <div>
-                  <h2 className="text-xl font-semibold">
-                    {t.ai.greeting}
-                  </h2>
-                  <p className="mt-1 text-sm text-muted-foreground">
+              <div className="flex flex-col items-center gap-6 pt-8 text-center">
+                <div className="flex size-16 items-center justify-center rounded-2xl border bg-gradient-to-b from-primary/10 to-transparent">
+                  <SparklesIcon className="size-7 text-primary" />
+                </div>
+                <div className="space-y-1.5">
+                  <h2 className="text-xl font-semibold">{t.ai.greeting}</h2>
+                  <p className="mx-auto max-w-md text-sm text-muted-foreground">
                     {t.dashboard.aiCardPlaceholder}
                   </p>
-                </div>
-                <div className="grid w-full grid-cols-2 gap-2 sm:grid-cols-4">
-                  {QUICK_ACTIONS.map((key) => (
-                    <Button
-                      key={key}
-                      variant="outline"
-                      size="sm"
-                      className="h-auto flex-col gap-1 whitespace-normal py-3 text-xs"
-                      onClick={() => send(quickActionText(key))}
-                    >
-                      <Wand2Icon className="size-4 text-primary" />
-                      {t.ai.quickActions[key]}
-                    </Button>
-                  ))}
                 </div>
               </div>
             )}
@@ -542,10 +514,10 @@ export function Chat({
           </div>
         </ScrollArea>
 
-        {/* Input */}
-        <div className="border-t bg-background/80 p-3 backdrop-blur-md sm:p-4">
+        {/* Composer */}
+        <div className="shrink-0 border-t bg-background/80 p-3 backdrop-blur-md sm:p-4">
           <div className="mx-auto max-w-3xl">
-            <div className="flex items-end gap-2 rounded-2xl border bg-background p-1.5 shadow-sm focus-within:ring-2 focus-within:ring-ring sm:p-2">
+            <div className="flex items-end gap-2 rounded-2xl border bg-card p-1.5 shadow-sm transition-colors focus-within:border-primary/50 focus-within:ring-2 focus-within:ring-ring/30 sm:p-2">
               <Textarea
                 ref={inputRef}
                 value={input}
@@ -578,11 +550,96 @@ export function Chat({
               </Button>
             </div>
             <p className="mt-2 hidden text-center text-xs text-muted-foreground sm:block">
-              {t.ai.thinking} ✦ {t.settings.aiSuggestions}
+              {t.ai.thinking} • {t.settings.aiSuggestions}
             </p>
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+function ConversationSidebar({
+  conversations,
+  activeId,
+  onNewChat,
+  onSelect,
+  onDelete,
+}: {
+  conversations: AiConversation[];
+  activeId: string | null;
+  onNewChat: () => void;
+  onSelect: (id: string) => void;
+  onDelete: (e: React.MouseEvent, id: string) => void;
+}) {
+  const t = useT();
+  const groups = groupConversations(conversations);
+
+  return (
+    <div className="flex h-full min-h-0 flex-col">
+      <div className="flex shrink-0 items-center gap-3 px-4 py-4">
+        <BrandMark size={30} />
+        <div className="min-w-0 flex-1 leading-tight">
+          <p className="font-heading text-sm font-semibold tracking-tight">
+            Conversas
+          </p>
+          <p className="text-[11px] text-muted-foreground">Histórico do assistente</p>
+        </div>
+      </div>
+      <Separator />
+      <div className="p-3">
+        <Button onClick={onNewChat} className="w-full" variant="default" size="sm">
+          <PlusIcon className="size-4" />
+          {t.ai.newChat}
+        </Button>
+      </div>
+      <ScrollArea className="min-h-0 flex-1">
+        <div className="space-y-1 px-2 pb-4">
+          {conversations.length === 0 && (
+            <div className="flex flex-col items-center gap-2 px-3 py-10 text-center">
+              <MessageSquareTextIcon className="size-6 text-muted-foreground/50" />
+              <p className="text-xs text-muted-foreground">
+                Suas conversas aparecerão aqui.
+              </p>
+            </div>
+          )}
+          {groups.map((group) => (
+            <div key={group.label} className="pt-3 first:pt-0">
+              <p className="px-3 pb-1.5 text-[11px] font-medium uppercase tracking-wide text-muted-foreground/70">
+                {group.label}
+              </p>
+              <div className="space-y-0.5">
+                {group.items.map((conv) => {
+                  const active = conv.id === activeId;
+                  return (
+                    <div
+                      key={conv.id}
+                      onClick={() => onSelect(conv.id)}
+                      className={cn(
+                        "group flex w-full cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-left text-sm transition-colors",
+                        active
+                          ? "bg-primary/10 font-medium text-primary"
+                          : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                      )}
+                    >
+                      <span className="min-w-0 flex-1 truncate">
+                        {conv.title || "Nova conversa"}
+                      </span>
+                      <button
+                        onClick={(e) => onDelete(e, conv.id)}
+                        className="shrink-0 rounded p-1 text-muted-foreground/50 opacity-0 transition-opacity hover:text-destructive group-hover:opacity-100 focus-visible:opacity-100"
+                        aria-label="Excluir conversa"
+                      >
+                        <Trash2Icon className="size-3.5" />
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </div>
+      </ScrollArea>
     </div>
   );
 }
@@ -602,7 +659,7 @@ function MessageBubble({
   return (
     <div className={cn("flex gap-3", isUser && "flex-row-reverse")}>
       {!isUser && (
-        <Avatar className="size-8 shrink-0">
+        <Avatar className="mt-0.5 size-8 shrink-0">
           <AvatarFallback className="brand-gradient text-white">
             <SparklesIcon className="size-4" />
           </AvatarFallback>
@@ -615,6 +672,11 @@ function MessageBubble({
           isUser && "items-end"
         )}
       >
+        {!isUser && (
+          <span className="px-1 text-[11px] font-medium text-muted-foreground">
+            Assistente
+          </span>
+        )}
         <div
           className={cn(
             "whitespace-pre-wrap rounded-2xl px-4 py-2.5 text-sm leading-relaxed",

@@ -27,6 +27,25 @@ async function resolveCategoryId(
   return created?.id ?? null;
 }
 
+function monthRangeUtc(timezone: string): { from: string; to: string } {
+  const now = new Date();
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: timezone,
+    year: "numeric",
+    month: "2-digit",
+  })
+    .formatToParts(now)
+    .reduce<Record<string, string>>((acc, p) => {
+      acc[p.type] = p.value;
+      return acc;
+    }, {});
+  const from = new Date(Date.UTC(Number(parts.year), Number(parts.month) - 1, 1));
+  const nextYear = Number(parts.month) === 12 ? Number(parts.year) + 1 : Number(parts.year);
+  const nextMonth = Number(parts.month) === 12 ? 0 : Number(parts.month);
+  const to = new Date(Date.UTC(nextYear, nextMonth, 1));
+  return { from: from.toISOString(), to: to.toISOString() };
+}
+
 const expenseSchema = z.object({
   amount: z.number().positive().describe("Valor em número, ex: 12.5"),
   category: z.string().optional().describe("Nome da categoria"),
@@ -260,6 +279,104 @@ export const financeTools = [
         return ok(
           { bills: rows, totalPending: total },
           `${rows.length} conta(s), ${total.toFixed(2)} ${ctx.currency} em aberto.`
+        );
+      }),
+  }),
+  defineTool({
+    name: "get_financial_overview",
+    description:
+      "Visão geral das finanças do usuário: saldo das contas, receitas e despesas do mês atual, contas recorrentes (mensalidades fixas), contas a pagar em aberto e orçamentos. Use para responder 'posso pagar X?', 'quanto tenho?', 'posso arcar com isso?', 'meus gastos do mês'.",
+    schema: z.object({}),
+    execute: (ctx) =>
+      runSafely(ctx, {}, async (ctx) => {
+        const supabase = await createClient();
+        if (!supabase) return err("database_unavailable");
+        const { from, to } = monthRangeUtc(ctx.timezone);
+
+        const [accountsRes, incomeRes, expensesRes, billsRes, recurringRes, budgetsRes] =
+          await Promise.all([
+            supabase
+              .from("financial_accounts")
+              .select("id, name, type, balance, currency")
+              .eq("user_id", ctx.userId)
+              .order("created_at"),
+            supabase
+              .from("income")
+              .select("amount, income_date, source, description")
+              .eq("user_id", ctx.userId)
+              .gte("income_date", from.slice(0, 10))
+              .lt("income_date", to.slice(0, 10)),
+            supabase
+              .from("expenses")
+              .select("amount, expense_date, description")
+              .eq("user_id", ctx.userId)
+              .gte("expense_date", from.slice(0, 10))
+              .lt("expense_date", to.slice(0, 10)),
+            supabase
+              .from("bills")
+              .select("id, name, amount, due_date, status")
+              .eq("user_id", ctx.userId)
+              .neq("status", "paid")
+              .order("due_date"),
+            supabase
+              .from("recurring_bills")
+              .select("id, name, amount, frequency, day_of_month")
+              .eq("user_id", ctx.userId)
+              .eq("active", true),
+            supabase
+              .from("budgets")
+              .select("id, amount, category_id, period")
+              .eq("user_id", ctx.userId),
+          ]);
+
+        if (accountsRes.error) return err(accountsRes.error.message);
+        if (incomeRes.error) return err(incomeRes.error.message);
+        if (expensesRes.error) return err(expensesRes.error.message);
+        if (billsRes.error) return err(billsRes.error.message);
+        if (recurringRes.error) return err(recurringRes.error.message);
+        if (budgetsRes.error) return err(budgetsRes.error.message);
+
+        const accounts = accountsRes.data ?? [];
+        const totalBalance = accounts.reduce(
+          (acc, a) => acc + Number((a as { balance: number }).balance),
+          0
+        );
+        const monthIncome = (incomeRes.data ?? []).reduce(
+          (acc, r) => acc + Number((r as { amount: number }).amount),
+          0
+        );
+        const monthExpenses = (expensesRes.data ?? []).reduce(
+          (acc, r) => acc + Number((r as { amount: number }).amount),
+          0
+        );
+        const pendingBillsTotal = (billsRes.data ?? []).reduce(
+          (acc, r) => acc + Number((r as { amount: number }).amount),
+          0
+        );
+        const recurringTotal = (recurringRes.data ?? []).reduce(
+          (acc, r) => acc + Number((r as { amount: number }).amount),
+          0
+        );
+
+        return ok(
+          {
+            currency: ctx.currency,
+            totalBalance,
+            accounts,
+            month: {
+              from: from.slice(0, 10),
+              to: to.slice(0, 10),
+              income: monthIncome,
+              expenses: monthExpenses,
+              net: monthIncome - monthExpenses,
+            },
+            pendingBills: billsRes.data ?? [],
+            pendingBillsTotal,
+            recurringBills: recurringRes.data ?? [],
+            recurringMonthlyTotal: recurringTotal,
+            budgets: budgetsRes.data ?? [],
+          },
+          `Saldo total ${totalBalance.toFixed(2)} ${ctx.currency}; receitas do mês ${monthIncome.toFixed(2)}; despesas do mês ${monthExpenses.toFixed(2)}; contas recorrentes/mensalidades ${recurringTotal.toFixed(2)}; contas em aberto ${pendingBillsTotal.toFixed(2)}.`
         );
       }),
   }),

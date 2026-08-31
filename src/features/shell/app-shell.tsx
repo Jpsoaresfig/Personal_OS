@@ -25,6 +25,7 @@ export function AppShell({
 }) {
   const isMobile = useIsMobile();
   const pathname = usePathname();
+  const isAiPage = pathname === "/ai" || pathname.startsWith("/ai/");
   const { open, setOpen } = useCommandPalette();
   const [collapsed, setCollapsed] = useState(false);
 
@@ -58,7 +59,7 @@ export function AppShell({
         <main
           className={cn(
             "min-w-0 flex-1 overflow-y-auto",
-            !isMobile && "px-6 pb-24 pt-6 lg:px-10"
+            !isMobile && !isAiPage && "px-6 pb-24 pt-6 lg:px-10"
           )}
         >
           <motion.div
@@ -66,7 +67,12 @@ export function AppShell({
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className={cn("mx-auto w-full max-w-6xl", isMobile && "px-4 pb-24 pt-5")}
+            className={cn(
+              "mx-auto w-full",
+              isAiPage && "h-full max-w-none",
+              !isAiPage && "max-w-6xl",
+              !isAiPage && isMobile && "px-4 pb-24 pt-5"
+            )}
           >
             {children}
           </motion.div>
